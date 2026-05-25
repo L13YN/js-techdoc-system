@@ -1,0 +1,82 @@
+[
+  {
+    "id": "js-001",
+    "category": "utility",
+    "code": "function sum(a, b) {\n  return a + b;\n}",
+    "reference_description": "Function `sum` returns the arithmetic sum of two numeric arguments and has O(1) time complexity.",
+    "generated_description": "### Technical Description  \n\n**Code:**  \n```javascript\nfunction sum(a, b) {\n  return a + b;\n}\n```  \n\n**Description:**  \n- **Purpose:** Складывает два числовых аргумента или конкатенирует строки.  \n- **Input/Output:** Принимает два аргумента `a` и `b`; возвращает результат операции `a + b`.  \n- **Implementation details:** Использует оператор `+`, который выполняет сложение чисел или конкатенацию строк.  \n- **Complexity/Risks:**  \n  - Временная сложность: **O(1)**  \n  - Память: **O(1)**  \n  - **Риски:**  \n    - Неявное приведение типов (например, `sum(1, \"2\")` вернет `\"12\"`).  \n    - Нет проверки на `NaN` или нечисловые значения.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-002",
+    "category": "array",
+    "code": "function unique(arr) {\n  return [...new Set(arr)];\n}",
+    "reference_description": "Function `unique` removes duplicate elements from an input array using `Set` and returns a new array.",
+    "generated_description": "- Purpose: Удаление дублирующихся элементов из массива для получения уникальных значений.  \n- Input/Output: Принимает массив `arr`, возвращает новый массив, содержащий только уникальные элементы исходного массива.  \n- Implementation details: Используется встроенный объект `Set` для автоматического устранения дубликатов, затем преобразуется обратно в массив с помощью оператора расширения `...`.  \n- Complexity/Risks:  \n  - Временная сложность: O(n) (линейная, зависит от размера входного массива).  \n  - Пространственная сложность: O(n) (хранение уникальных элементов в `Set`).  \n  - Риски: Не сохраняет исходный порядок элементов в некоторых старых версиях JS (актуальные реализации сохраняют порядок вставки).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-003",
+    "category": "validation",
+    "code": "function isEmail(value) {\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);\n}",
+    "reference_description": "Function `isEmail` validates a string against a basic email regular expression and returns a boolean result.",
+    "generated_description": "### Описание функции `isEmail`  \n\n**Purpose:**  \nПроверяет, соответствует ли строка формату email-адреса.  \n\n**Input/Output:**  \n- **Вход:** Строка `value` (проверяемое значение).  \n- **Выход:** Логическое значение (`true`/`false`), указывающее на валидность формата.  \n\n**Implementation details:**  \n- Используется регулярное выражение `/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/` для проверки:  \n  - `^[^\\s@]+` — один или более символов (кроме пробела и `@`) до `@`.  \n  - `@[^\\s@]+` — `@` и домен (без пробелов и `@`).  \n  - `\\.[^\\s@]+$` — точка и доменная часть (без запрещённых символов).  \n- Метод `.test()` возвращает `true` при совпадении.  \n\n**Complexity/Risks:**  \n- **Сложность:** O(1) по времени (регулярное выражение фиксированной длины).  \n- **Риски:**  \n  - Ложные срабатывания (например, `a@b.c` считается валидным, но не является реальным email).  \n  - Не проверяет существование домена или корректность TLD.  \n  - Жёсткие ограничения на символы (например, `+` в локальной части не поддерживается).  \n\nПримеры:  \n- `isEmail(\"test@example.com\")` → `true`  \n- `isEmail(\"invalid@\")` → `false`",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-004",
+    "category": "async",
+    "code": "async function fetchJson(url) {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error('Request failed');\n  return response.json();\n}",
+    "reference_description": "Async function `fetchJson` performs an HTTP request, validates response status, and returns parsed JSON payload.",
+    "generated_description": "- **Purpose:** Асинхронно получает JSON-данные по указанному URL.  \n- **Input/Output:** Принимает строку `url`; возвращает Promise, разрешающийся в распарсенный JSON. В случае ошибки сети или HTTP-статуса вне диапазона 200-299 выбрасывает исключение.  \n- **Implementation details:** Использует Fetch API (`fetch`), проверяет успешность ответа (`response.ok`), преобразует ответ в JSON (`response.json()`).  \n- **Complexity/Risks:** Зависит от сети и размера JSON; O(1) по памяти для мелких ответов. Риски: отсутствие обработки таймаутов, невалидный JSON вызовет исключение.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-005",
+    "category": "object",
+    "code": "function pick(obj, keys) {\n  return keys.reduce((acc, key) => {\n    if (key in obj) acc[key] = obj[key];\n    return acc;\n  }, {});\n}",
+    "reference_description": "Function `pick` creates a new object containing only selected keys that exist in the source object.",
+    "generated_description": "- Purpose: Создает новый объект, содержащий только указанные свойства из исходного объекта.  \n- Input/Output: Принимает объект `obj` и массив ключей `keys`; возвращает новый объект с выбранными свойствами.  \n- Implementation details: Использует метод `reduce` для итерации по ключам, проверяет их наличие в объекте через `in`, копирует значения в аккумулятор.  \n- Complexity/Risks: Время O(n) (n = длина `keys`), память O(m) (m = число найденных ключей). Риски: поверхностное копирование (вложенные объекты не клонируются).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-006",
+    "category": "string",
+    "code": "function toSlug(text) {\n  return text\n    .toLowerCase()\n    .trim()\n    .replace(/\\s+/g, '-')\n    .replace(/[^a-z0-9-]/g, '');\n}",
+    "reference_description": "Function `toSlug` normalizes a string to a lowercase URL slug by trimming, replacing spaces, and filtering symbols.",
+    "generated_description": "### Technical Description  \n\n**Code:**  \n```javascript\nfunction toSlug(text) {\n  return text\n    .toLowerCase()\n    .trim()\n    .replace(/\\s+/g, '-')\n    .replace(/[^a-z0-9-]/g, '');\n}\n```  \n\n**Purpose:**  \nПреобразует строку в URL-совместимый \"slug\" (человекочитаемый идентификатор).  \n\n**Input/Output:**  \n- **Input:** Принимает строку `text`.  \n- **Output:** Возвращает строку в нижнем регистре, без пробелов и спецсимволов, с разделителями `-`.  \n\n**Implementation details:**  \n1. `toLowerCase()` — приводит строку к нижнему регистру.  \n2. `trim()` — удаляет пробелы в начале и конце.  \n3. `replace(/\\s+/g, '-')` — заменяет пробелы и последовательности пробелов на `-`.  \n4. `replace(/[^a-z0-9-]/g, '')` — удаляет все символы, кроме букв, цифр и дефисов.  \n\n**Complexity/Risks:**  \n- **Временная сложность:** O(n), где `n` — длина строки (из-за последовательных операций замены).  \n- **Риски:**  \n  - Может удалить допустимые символы (например, кириллицу, если не модифицировать регулярное выражение).  \n  - Не обрабатывает случаи множественных дефисов (например, `\"a   b\"` → `\"a---b\"`).  \n  - Не гарантирует уникальность результата.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-007",
+    "category": "algorithm",
+    "code": "function fibonacci(n) {\n  if (n <= 1) return n;\n  let prev = 0;\n  let curr = 1;\n  for (let i = 2; i <= n; i++) {\n    const next = prev + curr;\n    prev = curr;\n    curr = next;\n  }\n  return curr;\n}",
+    "reference_description": "Function `fibonacci` computes the nth Fibonacci number iteratively with O(n) time and O(1) memory.",
+    "generated_description": "### Technical Description  \n\n**Purpose:**  \nВычисляет n-ное число последовательности Фибоначчи.  \n\n**Input/Output:**  \n- **Input:** Принимает целое число `n` (индекс в последовательности).  \n- **Output:** Возвращает число Фибоначчи на позиции `n`.  \n\n**Implementation details:**  \n- Использует итеративный подход с двумя переменными (`prev`, `curr`).  \n- Базовый случай: если `n <= 1`, возвращает `n`.  \n- Для `n > 1` вычисляет число в цикле, обновляя значения `prev` и `curr` на каждой итерации.  \n\n**Complexity/Risks:**  \n- **Время:** O(n) – линейная сложность из-за цикла.  \n- **Память:** O(1) – константное использование памяти.  \n- **Риски:** При очень больших `n` возможно переполнение числа (выход за пределы `Number.MAX_SAFE_INTEGER`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-008",
+    "category": "error-handling",
+    "code": "function parseJsonSafe(text) {\n  try {\n    return { ok: true, value: JSON.parse(text) };\n  } catch (error) {\n    return { ok: false, error: error.message };\n  }\n}",
+    "reference_description": "Function `parseJsonSafe` wraps JSON parsing in `try/catch` and returns a structured success or error object.",
+    "generated_description": "- **Purpose**: Безопасный парсинг JSON с обработкой ошибок. Возвращает результат или информацию об ошибке в структурированном виде.  \n- **Input/Output**:  \n  - Принимает: `text` (строка с JSON).  \n  - Возвращает: объект `{ok: boolean, value?: any, error?: string}`.  \n- **Implementation details**:  \n  - Использует `try/catch` для перехвата синтаксических ошибок `JSON.parse`.  \n  - Упаковывает успешный результат в `{ok: true, value}`, ошибку — в `{ok: false, error}`.  \n- **Complexity/Risks**:  \n  - Время: O(n) (зависит от длины строки и сложности JSON).  \n  - Память: O(n) (хранение распарсенного объекта).  \n  - Риски: Нет обработки специфичных случаев (например, `BigInt` в JSON).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-009",
+    "category": "oop",
+    "code": "class Counter {\n  constructor() {\n    this.value = 0;\n  }\n  increment() {\n    this.value += 1;\n    return this.value;\n  }\n}",
+    "reference_description": "Class `Counter` encapsulates mutable numeric state and exposes an `increment` method returning the updated value.",
+    "generated_description": "- Purpose: Реализация счетчика с возможностью инкрементирования значения.  \n- Input/Output:  \n  - Ввод: Нет явных входных параметров (метод `increment` не принимает аргументов).  \n  - Вывод: Метод `increment` возвращает текущее значение счетчика после увеличения.  \n- Implementation details:  \n  - Использует класс с внутренним состоянием (`value`), инициализируемым в `constructor`.  \n  - Метод `increment` изменяет состояние и возвращает обновленное значение.  \n- Complexity/Risks:  \n  - Время и память: O(1) для каждой операции.  \n  - Риски: Отсутствие защиты от переполнения (если `value` достигнет `Number.MAX_SAFE_INTEGER`).  \n  - Потенциальные проблемы при использовании в многопоточной среде (если не синхронизирован).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-010",
+    "category": "functional",
+    "code": "const debounce = (fn, delay) => {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n};",
+    "reference_description": "Function `debounce` delays invocation of a callback until no new calls occur within the specified timeout interval.",
+    "generated_description": "### Description of `debounce` Function  \n\n- **Purpose**:  \n  Ограничивает частоту вызовов функции `fn`, выполняя её только после окончания серии быстрых вызовов (через указанный `delay`). Полезно для обработки событий (например, ввод в поле поиска, изменение размеров окна).  \n\n- **Input/Output**:  \n  - **Input**:  \n    - `fn`: Функция, которую нужно дебаунсить.  \n    - `delay`: Задержка в миллисекундах перед выполнением `fn`.  \n  - **Output**:  \n    Возвращает новую функцию, которая при вызове откладывает выполнение `fn` на `delay` мс.  \n\n- **Implementation details**:  \n  - Использует `setTimeout` и `clearTimeout` для сброса таймера при каждом новом вызове.  \n  - Передаёт аргументы (`...args`) оригинальной функции при срабатывании.  \n  - Лексическое замыкание сохраняет состояние `timer` между вызовами.  \n\n- **Complexity/Risks**:  \n  - **Временная сложность**: O(1) для каждого вызова (но `fn` выполняется асинхронно).  \n  - **Память**: O(1) (хранит только ссылку на таймер).  \n  - **Риски**:  \n    - Если `fn` зависит от контекста (`this`), требуется привязка (например, через `.bind()`).  \n    - Не гарантирует выполнение `fn` при коротком времени жизни страницы (если `delay` слишком велик).  \n\nПример использования:  \n```javascript\nconst handleResize = debounce(() => console.log(\"Resized!\"), 300);\nwindow.addEventListener(\"resize\", handleResize);  // Логируется только после 300 мс бездействия\n```",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  }
+]

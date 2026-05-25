@@ -1,0 +1,8 @@
+{
+  "id": "js-single-001",
+  "category": "demo",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "code": "let name = `World`;\r\nlet greeting = `Hello ${name}`;\r\nconsole.log(greeting);",
+  "generated_description": "### Technical Description  \n\n- **Purpose**: Создает строку приветствия с использованием шаблонных литералов и выводит ее в консоль.  \n- **Input/Output**:  \n  - **Input**: Локальная переменная `name` (по умолчанию `\"World\"`).  \n  - **Output**: Вывод строки `\"Hello World\"` в консоль (если `name` не изменено).  \n- **Implementation details**:  \n  - Используется шаблонный литерал (обратные кавычки) для интерполяции переменной `name`.  \n  - Результат сохраняется в переменную `greeting` и выводится через `console.log`.  \n- **Complexity/Risks**:  \n  - **Сложность**: O(1) по времени и памяти (конкатенация и вывод — константные операции).  \n  - **Риски**: Нет обработки случаев, когда `name` — не строка (например, `null` или число).  \n\n### Пример вывода:  \n```plaintext\nHello World\n```",
+  "created_at": "2026-05-12T08:41:30.463Z"
+}

@@ -1,0 +1,15 @@
+{
+  "system_prompt": "You are a senior software engineer writing concise and formal technical documentation for JavaScript code.",
+  "base_template": "Analyze the JavaScript snippet and produce a technical description in Russian. Include: 1) purpose, 2) input/output behavior, 3) key implementation details, 4) complexity or risks if relevant.\n\nCode:\n```javascript\n{{CODE}}\n```\n\nOutput format:\n- Purpose:\n- Input/Output:\n- Implementation details:\n- Complexity/Risks:",
+  "few_shot_examples": [
+    {
+      "code": "function sum(a, b) { return a + b; }",
+      "description": "- Purpose: Складывает два числовых аргумента.\n- Input/Output: Принимает `a`, `b`; возвращает число `a + b`.\n- Implementation details: Используется прямой оператор `+`, без побочных эффектов.\n- Complexity/Risks: Время O(1), память O(1); для нечисловых типов возможна конкатенация строк."
+    },
+    {
+      "code": "function unique(arr) { return [...new Set(arr)]; }",
+      "description": "- Purpose: Удаляет дубликаты из массива.\n- Input/Output: Принимает массив, возвращает новый массив уникальных значений.\n- Implementation details: `Set` отбрасывает повторяющиеся элементы, оператор расширения формирует массив.\n- Complexity/Risks: В среднем O(n) по времени и O(n) по памяти."
+    }
+  ],
+  "evaluation_prompt_template": "Compare generated technical description against reference. Give JSON with fields: semantic_score (0-1), structure_score (0-1), correctness_score (0-1), comments.\n\nCode:\n{{CODE}}\n\nReference:\n{{REFERENCE}}\n\nGenerated:\n{{GENERATED}}"
+}

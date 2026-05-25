@@ -1,0 +1,82 @@
+[
+  {
+    "id": "js-001",
+    "category": "utility",
+    "code": "function sum(a, b) {\n  return a + b;\n}",
+    "reference_description": "Function `sum` returns the arithmetic sum of two numeric arguments and has O(1) time complexity.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код реализован как синхронная утилитарная логика.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-002",
+    "category": "array",
+    "code": "function unique(arr) {\n  return [...new Set(arr)];\n}",
+    "reference_description": "Function `unique` removes duplicate elements from an input array using `Set` and returns a new array.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код реализован как синхронная утилитарная логика.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-003",
+    "category": "validation",
+    "code": "function isEmail(value) {\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);\n}",
+    "reference_description": "Function `isEmail` validates a string against a basic email regular expression and returns a boolean result.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код реализован как синхронная утилитарная логика.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-004",
+    "category": "async",
+    "code": "async function fetchJson(url) {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error('Request failed');\n  return response.json();\n}",
+    "reference_description": "Async function `fetchJson` performs an HTTP request, validates response status, and returns parsed JSON payload.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код использует асинхронные конструкции, выполняет HTTP-запрос.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-005",
+    "category": "object",
+    "code": "function pick(obj, keys) {\n  return keys.reduce((acc, key) => {\n    if (key in obj) acc[key] = obj[key];\n    return acc;\n  }, {});\n}",
+    "reference_description": "Function `pick` creates a new object containing only selected keys that exist in the source object.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код реализован как синхронная утилитарная логика.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-006",
+    "category": "string",
+    "code": "function toSlug(text) {\n  return text\n    .toLowerCase()\n    .trim()\n    .replace(/\\s+/g, '-')\n    .replace(/[^a-z0-9-]/g, '');\n}",
+    "reference_description": "Function `toSlug` normalizes a string to a lowercase URL slug by trimming, replacing spaces, and filtering symbols.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код реализован как синхронная утилитарная логика.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-007",
+    "category": "algorithm",
+    "code": "function fibonacci(n) {\n  if (n <= 1) return n;\n  let prev = 0;\n  let curr = 1;\n  for (let i = 2; i <= n; i++) {\n    const next = prev + curr;\n    prev = curr;\n    curr = next;\n  }\n  return curr;\n}",
+    "reference_description": "Function `fibonacci` computes the nth Fibonacci number iteratively with O(n) time and O(1) memory.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код применяет итерационный алгоритм.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-008",
+    "category": "error-handling",
+    "code": "function parseJsonSafe(text) {\n  try {\n    return { ok: true, value: JSON.parse(text) };\n  } catch (error) {\n    return { ok: false, error: error.message };\n  }\n}",
+    "reference_description": "Function `parseJsonSafe` wraps JSON parsing in `try/catch` and returns a structured success or error object.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код содержит обработку ошибок через try/catch.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-009",
+    "category": "oop",
+    "code": "class Counter {\n  constructor() {\n    this.value = 0;\n  }\n  increment() {\n    this.value += 1;\n    return this.value;\n  }\n}",
+    "reference_description": "Class `Counter` encapsulates mutable numeric state and exposes an `increment` method returning the updated value.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код реализован в объектно-ориентированном стиле.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  },
+  {
+    "id": "js-010",
+    "category": "functional",
+    "code": "const debounce = (fn, delay) => {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n};",
+    "reference_description": "Function `debounce` delays invocation of a callback until no new calls occur within the specified timeout interval.",
+    "generated_description": "- Purpose: sum реализует прикладную операцию над входными данными.\n- Input/Output: Принимает аргументы функции/метода и возвращает вычисленный результат либо структуру данных в зависимости от сценария.\n- Implementation details: Код реализован как синхронная утилитарная логика.\n- Complexity/Risks: Оценка сложности зависит от размера входных данных; рекомендуется валидация типов и обработка крайних случаев.",
+    "model": "mock-deepseek-coder"
+  }
+]

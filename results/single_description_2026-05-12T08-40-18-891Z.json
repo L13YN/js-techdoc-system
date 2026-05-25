@@ -1,0 +1,8 @@
+{
+  "id": "js-single-001",
+  "category": "demo",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "code": "let x = 10;\r\nlet y = 20;\r\nlet result = x * y;\r\nconsole.log(result);",
+  "generated_description": "### Technical Description  \n\n**Code:**  \n```javascript\nlet x = 10;\nlet y = 20;\nlet result = x * y;\nconsole.log(result);\n```  \n\n**Description:**  \n- **Purpose:** Вычисляет произведение двух числовых переменных и выводит результат в консоль.  \n- **Input/Output:** Принимает жестко заданные значения `x` и `y`; выводит результат умножения в консоль (`200` в данном случае).  \n- **Implementation details:** Использует оператор `*` для умножения и `console.log` для вывода. Нет обработки внешних входных данных.  \n- **Complexity/Risks:** Время O(1), память O(1). Риски: отсутствие валидации входных данных (если `x` или `y` не числа, результат может быть `NaN` или неожиданным).  \n\n---  \nФормат сохраняет краткость и техническую точность, выделяя ключевые аспекты кода.",
+  "created_at": "2026-05-12T08:40:18.891Z"
+}
