@@ -1,0 +1,662 @@
+{
+  "source_file": "C:\\Users\\zhiga\\Desktop\\js-techdoc-system\\results\\generated_2026-05-25T21-27-52-259Z.json",
+  "summary": {
+    "sample_count": 65,
+    "average_semantic_score": 0.0284,
+    "average_structure_score": 0.6923,
+    "average_correctness_score": 0.85,
+    "average_total_score": 0.3919
+  },
+  "samples": [
+    {
+      "id": "js-001",
+      "category": "utility",
+      "metrics": {
+        "semantic_score": 0.0429,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4914
+      }
+    },
+    {
+      "id": "js-002",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0208,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4804
+      }
+    },
+    {
+      "id": "js-003",
+      "category": "validation",
+      "metrics": {
+        "semantic_score": 0.0139,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4769
+      }
+    },
+    {
+      "id": "js-004",
+      "category": "async",
+      "metrics": {
+        "semantic_score": 0.0263,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4832
+      }
+    },
+    {
+      "id": "js-005",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0.0247,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4823
+      }
+    },
+    {
+      "id": "js-006",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.0115,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4757
+      }
+    },
+    {
+      "id": "js-007",
+      "category": "algorithm",
+      "metrics": {
+        "semantic_score": 0.0517,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4959
+      }
+    },
+    {
+      "id": "js-008",
+      "category": "error-handling",
+      "metrics": {
+        "semantic_score": 0.058,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.199
+      }
+    },
+    {
+      "id": "js-009",
+      "category": "oop",
+      "metrics": {
+        "semantic_score": 0.025,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4825
+      }
+    },
+    {
+      "id": "js-010",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.17
+      }
+    },
+    {
+      "id": "js-011",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.0313,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1856
+      }
+    },
+    {
+      "id": "js-012",
+      "category": "data-structure",
+      "metrics": {
+        "semantic_score": 0.0638,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.5019
+      }
+    },
+    {
+      "id": "js-013",
+      "category": "async",
+      "metrics": {
+        "semantic_score": 0.0079,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1739
+      }
+    },
+    {
+      "id": "js-014",
+      "category": "validation",
+      "metrics": {
+        "semantic_score": 0.0394,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1897
+      }
+    },
+    {
+      "id": "js-015",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0357,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4879
+      }
+    },
+    {
+      "id": "js-016",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.1228,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.5314
+      }
+    },
+    {
+      "id": "js-017",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0156,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4778
+      }
+    },
+    {
+      "id": "js-018",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0149,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4775
+      }
+    },
+    {
+      "id": "js-019",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-020",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0278,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4839
+      }
+    },
+    {
+      "id": "js-021",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.17
+      }
+    },
+    {
+      "id": "js-022",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0122,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1761
+      }
+    },
+    {
+      "id": "js-023",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0364,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4882
+      }
+    },
+    {
+      "id": "js-024",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0313,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4856
+      }
+    },
+    {
+      "id": "js-025",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0133,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1767
+      }
+    },
+    {
+      "id": "js-026",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0267,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4833
+      }
+    },
+    {
+      "id": "js-027",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0.0263,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4832
+      }
+    },
+    {
+      "id": "js-028",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0.0141,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.177
+      }
+    },
+    {
+      "id": "js-029",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0.0267,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1833
+      }
+    },
+    {
+      "id": "js-030",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0.0244,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4822
+      }
+    },
+    {
+      "id": "js-031",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-032",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0.0412,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4906
+      }
+    },
+    {
+      "id": "js-033",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-034",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.0115,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1757
+      }
+    },
+    {
+      "id": "js-035",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.01,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.175
+      }
+    },
+    {
+      "id": "js-036",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.0179,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4789
+      }
+    },
+    {
+      "id": "js-037",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.0137,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4768
+      }
+    },
+    {
+      "id": "js-038",
+      "category": "math",
+      "metrics": {
+        "semantic_score": 0.0566,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4983
+      }
+    },
+    {
+      "id": "js-039",
+      "category": "math",
+      "metrics": {
+        "semantic_score": 0.0508,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4954
+      }
+    },
+    {
+      "id": "js-040",
+      "category": "math",
+      "metrics": {
+        "semantic_score": 0.0517,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1959
+      }
+    },
+    {
+      "id": "js-041",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-042",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0.0116,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4758
+      }
+    },
+    {
+      "id": "js-043",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0.0149,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4775
+      }
+    },
+    {
+      "id": "js-044",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-045",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0.019,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1795
+      }
+    },
+    {
+      "id": "js-046",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0.0328,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1864
+      }
+    },
+    {
+      "id": "js-047",
+      "category": "async",
+      "metrics": {
+        "semantic_score": 0.0115,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4757
+      }
+    },
+    {
+      "id": "js-048",
+      "category": "async",
+      "metrics": {
+        "semantic_score": 0.0241,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.482
+      }
+    },
+    {
+      "id": "js-049",
+      "category": "async",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-050",
+      "category": "promise",
+      "metrics": {
+        "semantic_score": 0.0241,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.482
+      }
+    },
+    {
+      "id": "js-051",
+      "category": "promise",
+      "metrics": {
+        "semantic_score": 0.0462,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4931
+      }
+    },
+    {
+      "id": "js-052",
+      "category": "validation",
+      "metrics": {
+        "semantic_score": 0.0625,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.2013
+      }
+    },
+    {
+      "id": "js-053",
+      "category": "validation",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-054",
+      "category": "validation",
+      "metrics": {
+        "semantic_score": 0.027,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1835
+      }
+    },
+    {
+      "id": "js-055",
+      "category": "date",
+      "metrics": {
+        "semantic_score": 0.0286,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4843
+      }
+    },
+    {
+      "id": "js-056",
+      "category": "date",
+      "metrics": {
+        "semantic_score": 0.0152,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4776
+      }
+    },
+    {
+      "id": "js-057",
+      "category": "date",
+      "metrics": {
+        "semantic_score": 0,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.47
+      }
+    },
+    {
+      "id": "js-058",
+      "category": "collection",
+      "metrics": {
+        "semantic_score": 0.013,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4765
+      }
+    },
+    {
+      "id": "js-059",
+      "category": "collection",
+      "metrics": {
+        "semantic_score": 0.0167,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4783
+      }
+    },
+    {
+      "id": "js-060",
+      "category": "collection",
+      "metrics": {
+        "semantic_score": 0.0132,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1766
+      }
+    },
+    {
+      "id": "js-061",
+      "category": "error-handling",
+      "metrics": {
+        "semantic_score": 0.0114,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1757
+      }
+    },
+    {
+      "id": "js-062",
+      "category": "error-handling",
+      "metrics": {
+        "semantic_score": 0.0179,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4789
+      }
+    },
+    {
+      "id": "js-063",
+      "category": "utility",
+      "metrics": {
+        "semantic_score": 0.0217,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4809
+      }
+    },
+    {
+      "id": "js-064",
+      "category": "utility",
+      "metrics": {
+        "semantic_score": 0.0411,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4905
+      }
+    },
+    {
+      "id": "js-puppeteer-01",
+      "category": "demo",
+      "metrics": {
+        "semantic_score": 0.2937,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.3168
+      }
+    }
+  ]
+}

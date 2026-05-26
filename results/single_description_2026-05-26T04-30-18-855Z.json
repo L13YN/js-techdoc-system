@@ -1,0 +1,8 @@
+{
+  "id": "js-single-002",
+  "category": "demo",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "code": "function square(x){ return x * x; }",
+  "generated_description": "### Описание функции `square(x)`\n\n- **Purpose**: Вычисляет квадрат числа.  \n- **Input/Output**:  \n  - Принимает: Число `x`  \n  - Возвращает: Квадрат числа (`x * x`)  \n- **Implementation details**:  \n  - Использует оператор умножения `*`  \n  - Не имеет побочных эффектов  \n- **Complexity/Risks**:  \n  - Время выполнения: O(1)  \n  - Память: O(1)  \n  - Риски: Для нечисловых значений (например, строк) вернет `NaN`",
+  "created_at": "2026-05-26T04:30:18.845Z"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "js-single-001",
+  "category": "demo",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "code": "function maxValue(array) {\r\n  if (!Array.isArray(array) || array.length === 0) {\r\n    throw new Error(\"Array is required and must be non-empty.\");\r\n  }\r\n\r\n  let max = array[0];\r\n  for (const value of array) {\r\n    if (value > max) {\r\n      max = value;\r\n    }\r\n  }\r\n\r\n  return max;\r\n}\r\n",
+  "generated_description": "- Purpose: Находит максимальное значение в массиве чисел.  \n- Input/Output: Принимает массив чисел (`array`), возвращает максимальное значение. Генерирует исключение, если вход не является массивом или массив пуст.  \n- Implementation details: Проверяет валидность входных данных, инициализирует `max` первым элементом, затем последовательно сравнивает остальные элементы через цикл `for...of`.  \n- Complexity/Risks: Время O(n), память O(1). Риски: некорректная работа при нечисловых элементах (сравнение `>` может дать неожиданные результаты для строк, объектов и т.д.).",
+  "created_at": "2026-05-26T06:11:55.117Z"
+}

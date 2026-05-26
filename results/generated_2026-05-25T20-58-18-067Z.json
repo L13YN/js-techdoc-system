@@ -1,0 +1,522 @@
+[
+  {
+    "id": "js-001",
+    "category": "utility",
+    "code": "function sum(a, b) {\n  return a + b;\n}",
+    "reference_description": "Function `sum` returns the arithmetic sum of two numeric arguments and has O(1) time complexity.",
+    "generated_description": "- Purpose: Сложение двух числовых значений.  \n- Input/Output: Принимает аргументы `a` и `b`, возвращает их сумму (`a + b`).  \n- Implementation details: Использует оператор `+` для выполнения сложения. Не выполняет явную проверку типов.  \n- Complexity/Risks: Время выполнения — O(1), память — O(1). Риск неожиданного поведения при нечисловых аргументах (например, конкатенация строк).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-002",
+    "category": "array",
+    "code": "function unique(arr) {\n  return [...new Set(arr)];\n}",
+    "reference_description": "Function `unique` removes duplicate elements from an input array using `Set` and returns a new array.",
+    "generated_description": "- Purpose: Удаление дубликатов из массива для получения уникальных значений.\n- Input/Output: Принимает массив `arr`, возвращает новый массив, содержащий только уникальные элементы исходного массива.\n- Implementation details: Использует встроенный объект `Set` для автоматического удаления повторяющихся значений, затем преобразует его обратно в массив с помощью оператора расширения `...`.\n- Complexity/Risks: Временная сложность O(n), так как требуется пройти по всем элементам массива. Пространственная сложность O(n) в худшем случае (если все элементы уникальны). Риски: не сохраняет порядок элементов в некоторых старых версиях JS (актуальные версии сохраняют порядок вставки).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-003",
+    "category": "validation",
+    "code": "function isEmail(value) {\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);\n}",
+    "reference_description": "Function `isEmail` validates a string against a basic email regular expression and returns a boolean result.",
+    "generated_description": "- Purpose: Проверяет, является ли строка валидным email-адресом.  \n- Input/Output: Принимает строку `value`, возвращает `true`/`false` в зависимости от соответствия формату email.  \n- Implementation details: Использует регулярное выражение для проверки формата (наличие непробельных символов до и после `@`, а также точки в доменной части).  \n- Complexity/Risks: Время O(1) (постоянное для любой строки), но регулярное выражение может не охватывать все валидные email-адреса (например, международные домены или специальные символы в локальной части).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-004",
+    "category": "async",
+    "code": "async function fetchJson(url) {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error('Request failed');\n  return response.json();\n}",
+    "reference_description": "Async function `fetchJson` performs an HTTP request, validates response status, and returns parsed JSON payload.",
+    "generated_description": "- Purpose: Асинхронно получает и разбирает JSON-данные по указанному URL.  \n- Input/Output: Принимает строку `url`, возвращает Promise с распарсенными JSON-данными. В случае ошибки сети или HTTP-статуса вне диапазона 200-299 выбрасывает исключение.  \n- Implementation details: Использует Fetch API (`fetch`), проверяет статус ответа (`response.ok`), парсит JSON через `response.json()`.  \n- Complexity/Risks: Зависит от сетевой задержки и размера JSON (O(n) на парсинг). Риски: CORS-ошибки, невалидный JSON, отсутствие обработки таймаутов.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-005",
+    "category": "object",
+    "code": "function pick(obj, keys) {\n  return keys.reduce((acc, key) => {\n    if (key in obj) acc[key] = obj[key];\n    return acc;\n  }, {});\n}",
+    "reference_description": "Function `pick` creates a new object containing only selected keys that exist in the source object.",
+    "generated_description": "- Purpose: Создает новый объект, содержащий только указанные свойства из исходного объекта.  \n- Input/Output: Принимает объект `obj` и массив строк `keys`; возвращает новый объект с ключами из `keys`, если они существуют в `obj`.  \n- Implementation details: Использует метод `reduce` для итерации по массиву `keys`, проверяет наличие каждого ключа в объекте через оператор `in` и копирует допустимые пары ключ-значение в аккумулятор.  \n- Complexity/Risks: Время O(n), где n — длина `keys`; память O(m), где m — количество совпадающих ключей. Риски: не учитывает прототипные свойства, может пропустить ключи с `undefined` значениями.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-006",
+    "category": "string",
+    "code": "function toSlug(text) {\n  return text\n    .toLowerCase()\n    .trim()\n    .replace(/\\s+/g, '-')\n    .replace(/[^a-z0-9-]/g, '');\n}",
+    "reference_description": "Function `toSlug` normalizes a string to a lowercase URL slug by trimming, replacing spaces, and filtering symbols.",
+    "generated_description": "- Purpose: Преобразует строку текста в URL-совместимый \"slug\" (человеко-читаемый идентификатор).  \n- Input/Output: Принимает строку `text`, возвращает строку в формате slug (нижний регистр, без пробелов и спецсимволов, с разделителями \"-\").  \n- Implementation details:  \n  1. Приводит текст к нижнему регистру (`toLowerCase`).  \n  2. Удаляет пробелы с краев (`trim`).  \n  3. Заменяет пробелы и группы пробелов на дефисы (`replace(/\\s+/g, '-')`).  \n  4. Удаляет все символы, кроме букв a-z, цифр 0-9 и дефисов (`replace(/[^a-z0-9-]/g, '')`).  \n- Complexity/Risks:  \n  - Временная сложность O(n), где n — длина строки (каждый `replace` проходит по всей строке).  \n  - Риски: Может удалить значимые символы (например, кириллицу, акценты), если они не входят в разрешенный набор `[a-z0-9-]`.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-007",
+    "category": "algorithm",
+    "code": "function fibonacci(n) {\n  if (n <= 1) return n;\n  let prev = 0;\n  let curr = 1;\n  for (let i = 2; i <= n; i++) {\n    const next = prev + curr;\n    prev = curr;\n    curr = next;\n  }\n  return curr;\n}",
+    "reference_description": "Function `fibonacci` computes the nth Fibonacci number iteratively with O(n) time and O(1) memory.",
+    "generated_description": "- Purpose: Вычисляет число Фибоначчи для заданного индекса `n`.\n- Input/Output: Принимает целое число `n`, возвращает соответствующее число Фибоначчи.\n- Implementation details: Используется итеративный подход с двумя переменными (`prev`, `curr`), что исключает рекурсивные вызовы и перерасчеты. Базовый случай (`n <= 1`) обрабатывается сразу.\n- Complexity/Risks: Время O(n), память O(1). Риски: возможны ошибки округления для больших `n` из-за ограничений точности чисел в JavaScript.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-008",
+    "category": "error-handling",
+    "code": "function parseJsonSafe(text) {\n  try {\n    return { ok: true, value: JSON.parse(text) };\n  } catch (error) {\n    return { ok: false, error: error.message };\n  }\n}",
+    "reference_description": "Function `parseJsonSafe` wraps JSON parsing in `try/catch` and returns a structured success or error object.",
+    "generated_description": "- Purpose: Безопасный парсинг JSON-строки с обработкой ошибок.\n- Input/Output: Принимает строку `text`; возвращает объект с результатом парсинга (`ok: true` и распарсенное значение) или ошибкой (`ok: false` и сообщение об ошибке).\n- Implementation details: Использует `try/catch` для обработки исключений при парсинге через `JSON.parse`. В случае успеха возвращает объект с флагом `ok` и значением, при ошибке — флаг `ok` и сообщение об ошибке.\n- Complexity/Risks: Время O(n), где n — длина строки; память O(n) для распарсенного объекта. Риски отсутствуют благодаря обработке ошибок.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-009",
+    "category": "oop",
+    "code": "class Counter {\n  constructor() {\n    this.value = 0;\n  }\n  increment() {\n    this.value += 1;\n    return this.value;\n  }\n}",
+    "reference_description": "Class `Counter` encapsulates mutable numeric state and exposes an `increment` method returning the updated value.",
+    "generated_description": "- Purpose: Реализация счетчика с возможностью инкрементирования значения.  \n- Input/Output:  \n  - Вход: Нет явных входных параметров (метод `increment()` вызывается без аргументов).  \n  - Выход: Метод `increment()` возвращает текущее значение счетчика после увеличения на 1.  \n- Implementation details:  \n  - Используется класс с полем `value`, инициализируемым в `constructor` как `0`.  \n  - Метод `increment()` изменяет состояние объекта, увеличивая `value` на 1.  \n- Complexity/Risks:  \n  - Время O(1), память O(1) для каждого вызова `increment()`.  \n  - Риски: Отсутствие защиты от переполнения (при очень больших значениях `value`), отсутствие возможности сброса или декремента.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-010",
+    "category": "functional",
+    "code": "const debounce = (fn, delay) => {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n};",
+    "reference_description": "Function `debounce` delays invocation of a callback until no new calls occur within the specified timeout interval.",
+    "generated_description": "- **Purpose**: Реализует функцию дебаунсинга для отложенного вызова переданной функции после завершения серии быстрых вызовов.  \n- **Input/Output**:  \n  - Вход: `fn` (функция для вызова), `delay` (задержка в миллисекундах).  \n  - Выход: Новая функция, которая при вызове откладывает выполнение `fn` на указанный `delay`.  \n- **Implementation details**:  \n  - Использует замыкание для хранения `timer`.  \n  - При каждом вызове сбрасывает предыдущий таймер (`clearTimeout`) и устанавливает новый (`setTimeout`).  \n  - Передает все аргументы (`...args`) исходной функции при срабатывании.  \n- **Complexity/Risks**:  \n  - Время: O(1) на вызов (но внутренний `clearTimeout` может иметь свою стоимость).  \n  - Память: O(1) (хранит только ссылку на таймер).  \n  - Риски: Если `fn` содержит `this`, контекст может быть потерян (рекомендуется использовать стрелочную функцию или `.bind`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-011",
+    "category": "string",
+    "code": "export default function escapeStringRegexp(string) {\n  if (typeof string !== 'string') {\n    throw new TypeError('Expected a string');\n  }\n\n  return string\n    .replace(/[|\\\\{}()[\\]^$+*?.]/g, '\\\\$&')\n    .replace(/-/g, '\\\\x2d');\n}",
+    "reference_description": "GitHub README states this utility escapes RegExp special characters. The implementation validates string input, escapes regex meta-symbols, and replaces hyphen with hexadecimal escape to keep patterns safe under Unicode regex grammar.",
+    "generated_description": "- Purpose: Экранирует специальные символы в строке для безопасного использования в регулярных выражениях.\n- Input/Output: Принимает строку `string`, возвращает экранированную строку. Выбрасывает TypeError, если входной аргумент не является строкой.\n- Implementation details: \n  - Проверка типа входного аргумента\n  - Два последовательных вызова `replace()`:\n    - Первый заменяет специальные символы регулярных выражений (`|\\\\{}()[\\]^$+*?.`) на их экранированные версии\n    - Второй специально обрабатывает дефис, заменяя его на шестнадцатеричное представление `\\x2d`\n- Complexity/Risks: \n  - Временная сложность O(n), где n - длина строки\n  - Пространственная сложность O(n) для создания новой строки\n  - Риски: возможна потеря читаемости строки из-за экранирования, но это необходимо для корректной работы в регулярных выражениях",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-012",
+    "category": "data-structure",
+    "code": "dequeue() {\n  const current = this.#head;\n  if (!current) {\n    return;\n  }\n\n  this.#head = this.#head.next;\n  this.#size--;\n\n  if (!this.#head) {\n    this.#tail = undefined;\n  }\n\n  return current.value;\n}",
+    "reference_description": "According to the GitHub documentation, queue dequeue operation is designed for O(1) behavior versus Array.shift O(n). This method removes the head node, updates size, clears tail when queue becomes empty, and returns the removed value.",
+    "generated_description": "### Technical Description  \n\n**Purpose:**  \nУдаляет и возвращает первый элемент из очереди (реализация метода `dequeue`).  \n\n**Input/Output:**  \n- **Input:** Нет явных параметров (работает с внутренним состоянием очереди).  \n- **Output:** Возвращает значение удаленного элемента (`current.value`) или `undefined`, если очередь пуста.  \n\n**Implementation details:**  \n1. Сохраняет текущую голову (`this.#head`) в переменную `current`.  \n2. Если очередь пуста (`!current`), завершает выполнение.  \n3. Перемещает указатель `this.#head` на следующий элемент (`this.#head.next`).  \n4. Уменьшает размер очереди (`this.#size--`).  \n5. Если очередь стала пустой (`!this.#head`), обнуляет `this.#tail`.  \n6. Возвращает значение удаленного узла (`current.value`).  \n\n**Complexity/Risks:**  \n- **Временная сложность:** O(1) – доступ к голове и обновление указателей выполняются за константное время.  \n- **Пространственная сложность:** O(1) – не требует дополнительной памяти, кроме временных переменных.  \n- **Риски:**  \n  - Возврат `undefined` при пустой очереди (ожидаемое поведение).  \n  - Нарушение инвариантов очереди при некорректной работе с `this.#head` или `this.#tail`.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-013",
+    "category": "async",
+    "code": "const pDebounce = (functionToDebounce, wait, options = {}) => {\n  if (!Number.isFinite(wait)) {\n    throw new TypeError('Expected `wait` to be a finite number');\n  }\n  let timeout;\n  return function (...arguments_) {\n    return new Promise((resolve) => {\n      clearTimeout(timeout);\n      timeout = setTimeout(async () => {\n        resolve(await functionToDebounce.apply(this, arguments_));\n      }, wait);\n    });\n  };\n};",
+    "reference_description": "The repository describes p-debounce as debouncing promise-returning and async functions. The implementation validates delay, resets timeout on repeated calls, and resolves with the latest deferred async invocation result.",
+    "generated_description": "### Technical Description  \n\n**Purpose:**  \nФункция `pDebounce` реализует debounce-логику для асинхронных функций, откладывая их выполнение до истечения указанного времени `wait` без новых вызовов.  \n\n**Input/Output:**  \n- **Вход:**  \n  - `functionToDebounce`: Асинхронная функция для оборачивания.  \n  - `wait`: Время задержки в миллисекундах (должно быть конечным числом).  \n  - `options`: Опциональный объект конфигурации (не используется в текущей реализации).  \n- **Выход:**  \n  - Возвращает промис, который разрешается результатом `functionToDebounce` после завершения задержки.  \n\n**Implementation details:**  \n1. **Валидация:** Проверяет, что `wait` — конечное число (иначе выбрасывает `TypeError`).  \n2. **Таймер:** Использует `setTimeout` для задержки вызова. При повторном вызове сбрасывает предыдущий таймер через `clearTimeout`.  \n3. **Асинхронность:** Оборачивает вызов в промис, резолвящийся после выполнения исходной функции.  \n\n**Complexity/Risks:**  \n- **Сложность:** O(1) по памяти (хранит только ссылку на таймер), время зависит от `wait` и `functionToDebounce`.  \n- **Риски:**  \n  - Не обрабатывает ошибки `functionToDebounce` — промис может быть отклонен без перехвата.  \n  - Отсутствие `options` для настройки (например, `leading`/`trailing` edge).  \n  - При быстрых вызовах возможна потеря промежуточных результатов.  \n\nПример использования:  \n```javascript\nconst debouncedFetch = pDebounce(fetch, 200);\ndebouncedFetch('https://api.example.com').then(console.log);\n```",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-014",
+    "category": "validation",
+    "code": "function isObject(o) {\n  return Object.prototype.toString.call(o) === '[object Object]';\n}\n\nexport function isPlainObject(o) {\n  var ctor, prot;\n  if (isObject(o) === false) return false;\n  ctor = o.constructor;\n  if (ctor === undefined) return true;\n  prot = ctor.prototype;\n  if (isObject(prot) === false) return false;\n  if (prot.hasOwnProperty('isPrototypeOf') === false) return false;\n  return true;\n}",
+    "reference_description": "README description says this utility returns true for objects created by Object constructor (or equivalent plain objects) and false for arrays/classes. The function checks object tag, constructor presence, prototype shape, and Object-specific prototype method.",
+    "generated_description": "### Technical Description  \n\n**Purpose:**  \nОпределяет, является ли переданный аргумент простым объектом (plain object), созданным с помощью литерала `{}` или конструктора `Object`.  \n\n**Input/Output:**  \n- **Input:** Принимает произвольное значение `o`.  \n- **Output:** Возвращает `true`, если `o` — простой объект, иначе `false`.  \n\n**Implementation details:**  \n1. Проверяет, что `o` — объект (не массив, не `null` и т. д.) через `Object.prototype.toString`.  \n2. Если у объекта нет конструктора (`ctor === undefined`), считает его простым (например, `Object.create(null)`).  \n3. Проверяет, что прототип конструктора является объектом и содержит метод `isPrototypeOf`.  \n\n**Complexity/Risks:**  \n- **Сложность:** O(1) по времени и памяти.  \n- **Риски:**  \n  - Ложные срабатывания для экзотических объектов с кастомными конструкторами.  \n  - Не поддерживает кросс-фреймовые проверки (если объект создан в другом `iframe`).  \n\n**Примечание:** Экспортируется только `isPlainObject`, `isObject` — внутренняя утилита.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-015",
+    "category": "array",
+    "code": "function chunk(array, size) {\n  const result = [];\n  for (let i = 0; i < array.length; i += size) {\n    result.push(array.slice(i, i + size));\n  }\n  return result;\n}",
+    "reference_description": "Function `chunk` splits an array into consecutive groups of the given size and returns a new 2D array.",
+    "generated_description": "### Description of `chunk` Function  \n\n- **Purpose**: Разбивает массив на подмассивы указанного размера.  \n- **Input/Output**:  \n  - Принимает: массив `array` и число `size` (размер подмассивов).  \n  - Возвращает: новый массив подмассивов (последний подмассив может быть меньше `size`).  \n- **Implementation details**:  \n  - Использует цикл `for` с шагом `size` для итерации по исходному массиву.  \n  - Метод `slice(i, i + size)` извлекает фрагменты массива, которые добавляются в результирующий массив `result`.  \n- **Complexity/Risks**:  \n  - Время: O(n), где n — длина массива (один проход).  \n  - Память: O(n) (хранение подмассивов).  \n  - Риски:  \n    - При `size <= 0` вернёт пустой массив `[]`.  \n    - При `size > array.length` вернёт исходный массив в единственном подмассиве.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-016",
+    "category": "array",
+    "code": "function compact(array) {\n  return array.filter(Boolean);\n}",
+    "reference_description": "Function `compact` removes falsy values from an array (`false`, `0`, `''`, `null`, `undefined`, `NaN`).",
+    "generated_description": "### Описание функции `compact`  \n\n**Purpose:**  \nФильтрует массив, удаляя все ложные (falsy) значения.  \n\n**Input/Output:**  \n- **Вход:** Принимает массив `array` любого типа.  \n- **Выход:** Возвращает новый массив, содержащий только истинные (truthy) элементы исходного массива.  \n\n**Implementation details:**  \n- Использует метод `Array.prototype.filter` с предикатом `Boolean`.  \n- Ложные значения (`false`, `0`, `\"\"`, `null`, `undefined`, `NaN`) исключаются из результата.  \n\n**Complexity/Risks:**  \n- **Сложность:** O(n) по времени и O(m) по памяти, где `n` — длина исходного массива, `m` — количество truthy-значений.  \n- **Риски:**  \n  - Не изменяет исходный массив, но создает новый (потенциально затратно при больших `n`).  \n  - Не обрабатывает вложенные структуры (например, массивы с `[0, []]` останутся как `[[]]`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-017",
+    "category": "array",
+    "code": "function flatten(array) {\n  return array.reduce((acc, item) => acc.concat(item), []);\n}",
+    "reference_description": "Function `flatten` performs one-level array flattening by concatenating nested items into a new array.",
+    "generated_description": "### Описание функции `flatten`  \n\n- **Purpose**: Преобразует вложенный массив в одномерный массив.  \n- **Input/Output**:  \n  - Принимает: массив `array` (может содержать вложенные массивы).  \n  - Возвращает: новый одномерный массив.  \n- **Implementation details**:  \n  - Использует метод `reduce` для последовательной обработки элементов.  \n  - Каждый элемент объединяется с аккумулятором `acc` через `concat`.  \n  - Начальное значение аккумулятора — пустой массив `[]`.  \n- **Complexity/Risks**:  \n  - Время: O(n), где n — общее количество элементов (включая вложенные).  \n  - Память: O(n) (создается новый массив).  \n  - Риски:  \n    - Не обрабатывает глубокую вложенность (только один уровень).  \n    - При `null`/`undefined` в `array` вызовет ошибку.  \n\nПример:  \n```javascript\nflatten([[1, 2], [3, 4]]); // → [1, 2, 3, 4]  \n```",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-018",
+    "category": "array",
+    "code": "function difference(array, values) {\n  const excluded = new Set(values);\n  return array.filter((item) => !excluded.has(item));\n}",
+    "reference_description": "Function `difference` returns elements from the first array that are not present in the comparison array.",
+    "generated_description": "- Purpose: Возвращает новый массив, содержащий элементы первого массива, которые отсутствуют во втором массиве (разность множеств).  \n- Input/Output: Принимает два аргумента: массив `array` и массив `values`. Возвращает новый массив, состоящий из элементов `array`, не входящих в `values`.  \n- Implementation details: Создается `Set` из второго массива (`values`) для быстрого поиска, затем метод `filter` отбирает элементы первого массива, отсутствующие в `Set`.  \n- Complexity/Risks: Время O(n + m), память O(m), где `n` — длина `array`, `m` — длина `values`. Риски: строгая проверка равенства (`has`), объекты с одинаковыми свойствами, но разными ссылками не считаются одинаковыми.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-019",
+    "category": "array",
+    "code": "function intersection(a, b) {\n  const setB = new Set(b);\n  return a.filter((item) => setB.has(item));\n}",
+    "reference_description": "Function `intersection` returns the common elements shared by two arrays while preserving first-array order.",
+    "generated_description": "- Purpose: Находит пересечение элементов между двумя массивами (общие элементы).\n- Input/Output: Принимает два массива `a` и `b`; возвращает новый массив, содержащий элементы из `a`, которые присутствуют в `b`.\n- Implementation details: Создается `Set` из массива `b` для эффективного поиска, затем метод `filter` отбирает элементы `a`, существующие в `setB`.\n- Complexity/Risks: Время O(n + m) (где n и m — длины массивов), память O(m) (для хранения `Set`). Риски: порядок элементов сохраняется только из первого массива, не учитывает дубликаты в `a`.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-020",
+    "category": "array",
+    "code": "function union(a, b) {\n  return [...new Set([...a, ...b])];\n}",
+    "reference_description": "Function `union` merges arrays and removes duplicates using a `Set`.",
+    "generated_description": "- Purpose: Объединяет два массива, удаляя дубликаты элементов.  \n- Input/Output: Принимает массивы `a` и `b`, возвращает новый массив уникальных элементов из обоих массивов.  \n- Implementation details: Использует оператор расширения (`...`) для конкатенации массивов, затем преобразует результат в `Set` для удаления дубликатов и обратно в массив.  \n- Complexity/Risks: Временная сложность O(n + m), где n и m — длины массивов `a` и `b`. Память O(n + m) в худшем случае (при отсутствии дубликатов). Риски: не сохраняет порядок элементов из оригинальных массивов (зависит от реализации `Set`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-021",
+    "category": "array",
+    "code": "function zip(a, b) {\n  const length = Math.max(a.length, b.length);\n  const result = [];\n  for (let i = 0; i < length; i++) {\n    result.push([a[i], b[i]]);\n  }\n  return result;\n}",
+    "reference_description": "Function `zip` combines same-index values from two arrays into tuple pairs.",
+    "generated_description": "- Purpose: Объединяет элементы двух массивов в пары (аналогично zip в Python).  \n- Input/Output: Принимает массивы `a` и `b`; возвращает массив пар `[a[i], b[i]]`. Если длины массивов различаются, недостающие элементы заменяются на `undefined`.  \n- Implementation details: Использует цикл по максимальной длине массивов, явно обрабатывает индексы за пределами длины исходных массивов.  \n- Complexity/Risks: Время O(n), память O(n), где n — длина большего массива. Риски: неявное приведение `undefined` при обращении к несуществующим индексам.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-022",
+    "category": "array",
+    "code": "function unzip(pairs) {\n  const left = [];\n  const right = [];\n  for (const [a, b] of pairs) {\n    left.push(a);\n    right.push(b);\n  }\n  return [left, right];\n}",
+    "reference_description": "Function `unzip` transforms an array of pairs into two grouped arrays by position.",
+    "generated_description": "- Purpose: Разделяет массив пар на два отдельных массива, содержащих первые и вторые элементы пар соответственно.  \n- Input/Output: Принимает массив пар `pairs` (например, `[[a1, b1], [a2, b2], ...]`), возвращает массив из двух массивов `[left, right]`, где `left` содержит все первые элементы пар, а `right` — все вторые.  \n- Implementation details: Использует итерацию по входному массиву с деструктуризацией пар, затем добавляет элементы в соответствующие результирующие массивы.  \n- Complexity/Risks: Время O(n), память O(n), где n — количество пар. Риски: ожидается, что все элементы `pairs` являются массивами длины 2; некорректные структуры могут привести к ошибкам или неожиданным результатам.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-023",
+    "category": "array",
+    "code": "function take(array, n = 1) {\n  return array.slice(0, n);\n}",
+    "reference_description": "Function `take` returns the first `n` elements of an array without mutating source data.",
+    "generated_description": "- Purpose: Возвращает первые `n` элементов массива.  \n- Input/Output: Принимает массив `array` и необязательный параметр `n` (по умолчанию 1); возвращает новый массив с элементами от начала до `n`.  \n- Implementation details: Использует `Array.prototype.slice()` для безопасного извлечения элементов без мутации исходного массива.  \n- Complexity/Risks: Время O(n) (где n — количество извлекаемых элементов), память O(n); при отрицательном `n` возвращает пустой массив.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-024",
+    "category": "array",
+    "code": "function drop(array, n = 1) {\n  return array.slice(n);\n}",
+    "reference_description": "Function `drop` skips the first `n` elements and returns the remaining array segment.",
+    "generated_description": "- Purpose: Создает новый массив, исключая первые `n` элементов исходного массива.\n- Input/Output: Принимает массив `array` и необязательный параметр `n` (по умолчанию 1); возвращает новый массив, начиная с индекса `n`.\n- Implementation details: Использует метод `slice()` для копирования части массива, начиная с указанного индекса до конца.\n- Complexity/Risks: Время O(k) (где k - длина результирующего массива), память O(k); при `n < 0` или `n > array.length` возвращает полный массив или пустой массив соответственно.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-025",
+    "category": "array",
+    "code": "function groupBy(array, getKey) {\n  return array.reduce((acc, item) => {\n    const key = getKey(item);\n    (acc[key] ||= []).push(item);\n    return acc;\n  }, {});\n}",
+    "reference_description": "Function `groupBy` partitions array elements into object buckets by computed keys.",
+    "generated_description": "- Purpose: Группирует элементы массива по ключу, вычисляемому с помощью функции.\n- Input/Output: Принимает массив `array` и функцию `getKey`; возвращает объект, где ключи — результаты `getKey`, а значения — массивы соответствующих элементов.\n- Implementation details: Использует `reduce` для накопления результата, оператор `||=` для инициализации отсутствующих ключей пустыми массивами.\n- Complexity/Risks: Время O(n), память O(n); риск — возможны коллизии ключей при неоднозначной функции `getKey`.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-026",
+    "category": "array",
+    "code": "function keyBy(array, getKey) {\n  return array.reduce((acc, item) => {\n    acc[getKey(item)] = item;\n    return acc;\n  }, {});\n}",
+    "reference_description": "Function `keyBy` maps array items into an object where keys are derived from each item.",
+    "generated_description": "- **Purpose**: Преобразует массив в объект, используя ключи, вычисляемые для каждого элемента.  \n- **Input/Output**:  \n  - **Вход**: Массив `array` и функция `getKey`, возвращающая ключ для элемента.  \n  - **Выход**: Объект, где ключи — результаты `getKey(item)`, а значения — соответствующие элементы массива.  \n- **Implementation details**:  \n  - Использует `Array.prototype.reduce` для аккумуляции результата в объект.  \n  - Для каждого элемента вызывает `getKey(item)`, используя результат как ключ в результирующем объекте.  \n- **Complexity/Risks**:  \n  - **Сложность**: O(n) по времени и памяти, где n — длина массива.  \n  - **Риски**:  \n    - Коллизии ключей (перезапись значений при одинаковых ключах).  \n    - Некорректное поведение, если `getKey` возвращает нестроковые/несимвольные значения (преобразуются в строку).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-027",
+    "category": "object",
+    "code": "function omit(obj, keys) {\n  const excluded = new Set(keys);\n  return Object.fromEntries(Object.entries(obj).filter(([k]) => !excluded.has(k)));\n}",
+    "reference_description": "Function `omit` creates a shallow copy of an object without specified keys.",
+    "generated_description": "### Description of `omit` Function  \n\n- **Purpose**: Создает новый объект, исключая указанные свойства из исходного объекта.  \n- **Input/Output**:  \n  - Принимает: объект `obj` и массив `keys` (названия свойств для исключения).  \n  - Возвращает: новый объект без указанных свойств.  \n- **Implementation details**:  \n  - Преобразует `keys` в `Set` для эффективной проверки.  \n  - Фильтрует пары ключ-значение через `Object.entries()`, исключая ключи из `Set`.  \n  - Собирает результат в новый объект через `Object.fromEntries()`.  \n- **Complexity/Risks**:  \n  - Время: O(n) (n — количество свойств в `obj`).  \n  - Память: O(n) (хранение отфильтрованных записей).  \n  - Риски: Неглубокая обработка (вложенные объекты копируются по ссылке).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-028",
+    "category": "object",
+    "code": "function mapValues(obj, fn) {\n  return Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, fn(v, k)]));\n}",
+    "reference_description": "Function `mapValues` transforms object values while preserving original keys.",
+    "generated_description": "- **Purpose**: Преобразует значения объекта с помощью функции-обработчика, сохраняя ключи.  \n- **Input/Output**: Принимает объект `obj` и функцию `fn`; возвращает новый объект с теми же ключами, но преобразованными значениями.  \n- **Implementation details**:  \n  - `Object.entries` преобразует объект в массив пар `[ключ, значение]`.  \n  - `map` применяет `fn` к каждому значению (аргументы: `значение`, `ключ`).  \n  - `Object.fromEntries` собирает результат обратно в объект.  \n- **Complexity/Risks**:  \n  - Время: O(n), где n — количество свойств объекта.  \n  - Память: O(n) (создается промежуточный массив).  \n  - Риски: Необработанные исключения в `fn` приведут к прерыванию выполнения.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-029",
+    "category": "object",
+    "code": "function invert(obj) {\n  return Object.fromEntries(Object.entries(obj).map(([k, v]) => [String(v), k]));\n}",
+    "reference_description": "Function `invert` swaps object keys and values, converting values to string keys.",
+    "generated_description": "- Purpose: Инвертирует ключи и значения объекта.  \n- Input/Output: Принимает объект `obj`; возвращает новый объект, где исходные значения становятся ключами, а ключи — значениями.  \n- Implementation details:  \n  - `Object.entries` преобразует объект в массив пар `[ключ, значение]`.  \n  - `map` меняет местами ключи и значения, приводя значения к строке (`String(v)`).  \n  - `Object.fromEntries` собирает новый объект из обработанных пар.  \n- Complexity/Risks:  \n  - Время: O(n), где n — количество свойств объекта.  \n  - Память: O(n).  \n  - Риски: Потеря данных при совпадении значений (последнее обработанное значение перезапишет предыдущие).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-030",
+    "category": "object",
+    "code": "function defaults(target, ...sources) {\n  const out = { ...target };\n  for (const source of sources) {\n    for (const [k, v] of Object.entries(source)) {\n      if (out[k] === undefined) out[k] = v;\n    }\n  }\n  return out;\n}",
+    "reference_description": "Function `defaults` fills undefined properties of target with values from source objects.",
+    "generated_description": "- Purpose: Объединяет свойства нескольких объектов в целевой объект, сохраняя только отсутствующие свойства.  \n- Input/Output: Принимает целевой объект `target` и массив исходных объектов `sources`; возвращает новый объект с объединёнными свойствами (приоритет у `target`).  \n- Implementation details: Создаётся поверхностная копия `target`, затем перебираются свойства всех `sources` — значения добавляются только для ключей, отсутствующих в `out`. Используется `Object.entries` для итерации.  \n- Complexity/Risks: Время O(n*m), где n — количество объектов, m — среднее число свойств; память O(k) (k — общее число свойств). Риски: поверхностное копирование, игнорирование `null` как значения (сравнение через `=== undefined`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-031",
+    "category": "object",
+    "code": "function has(obj, path) {\n  return path.split('.').every((key) => (obj = obj?.[key]) !== undefined);\n}",
+    "reference_description": "Function `has` checks whether a nested dot-path exists on an object.",
+    "generated_description": "- Purpose: Проверяет существование вложенного свойства в объекте по заданному пути.  \n- Input/Output: Принимает объект `obj` и строку `path` (разделённую точками); возвращает `true`, если все уровни пути существуют, иначе `false`.  \n- Implementation details: Путь разбивается на массив ключей, затем последовательно проверяется каждый уровень с использованием optional chaining (`?.`). Проверка завершается при первом `undefined` или успешно обходит весь путь.  \n- Complexity/Risks: Время O(m) (где m — глубина пути), память O(1). Риски:  \n  - Неявное приведение `path` к строке (если передан не строковый тип).  \n  - Ложные срабатывания для свойств со значением `undefined`.  \n  - Мутация исходного объекта (`obj` перезаписывается в процессе).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-032",
+    "category": "object",
+    "code": "function get(obj, path, fallback) {\n  const value = path.split('.').reduce((acc, key) => acc?.[key], obj);\n  return value === undefined ? fallback : value;\n}",
+    "reference_description": "Function `get` safely resolves a nested path and returns fallback when value is undefined.",
+    "generated_description": "- **Purpose**: Безопасное получение значения из объекта по заданному пути (через точечную нотацию) с возможностью указания значения по умолчанию.  \n- **Input/Output**:  \n  - **Вход**: `obj` (исходный объект), `path` (строка пути, например `'a.b.c'`), `fallback` (опциональное значение при отсутствии пути).  \n  - **Выход**: Найденное значение или `fallback`, если путь недоступен (`undefined`).  \n- **Implementation details**:  \n  - Разбивает `path` на ключи через `.split('.')`.  \n  - Последовательно применяет `.reduce()` для глубокого обхода объекта с проверкой `acc?.[key]` (опциональная цепочка).  \n  - Возвращает `fallback` только при явном `undefined` (учитывает `null` и другие falsy-значения).  \n- **Complexity/Risks**:  \n  - **Сложность**: O(n) по времени (n — глубина пути), O(1) по памяти.  \n  - **Риски**:  \n    - Не обрабатывает пути с квадратными скобками (например `'a[0].b'`).  \n    - При частом вызове возможны накладные расходы из-за повторного `.split('.')`.  \n    - Ложные срабатывания для `undefined` (если значение хранит `undefined` явно).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-033",
+    "category": "string",
+    "code": "function capitalize(text) {\n  if (!text) return '';\n  return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();\n}",
+    "reference_description": "Function `capitalize` uppercases first character and lowercases the rest of a string.",
+    "generated_description": "### Technical Description  \n\n**Purpose:**  \nПреобразует строку, делая первую букву заглавной, а остальные — строчными.  \n\n**Input/Output:**  \n- **Input:** Принимает строку `text`.  \n- **Output:** Возвращает строку с первой заглавной буквой или пустую строку, если `text` не передана.  \n\n**Implementation details:**  \n1. Проверяет наличие `text` (возвращает `''` при `falsy` значении).  \n2. Использует `charAt(0).toUpperCase()` для первой буквы.  \n3. Применяет `slice(1).toLowerCase()` к остальной части строки.  \n\n**Complexity/Risks:**  \n- **Сложность:** O(n) по времени (из-за `toLowerCase`), O(1) по памяти.  \n- **Риски:**  \n  - Некорректная обработка `null`/`undefined` (явная проверка на `falsy`).  \n  - Не учитывает Unicode-символы за пределами Basic Multilingual Plane (может разбить суррогатные пары).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-034",
+    "category": "string",
+    "code": "function kebabCase(text) {\n  return text\n    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '-')\n    .replace(/^-+|-+$/g, '');\n}",
+    "reference_description": "Function `kebabCase` normalizes text into lowercase dash-separated tokens.",
+    "generated_description": "- **Purpose**: Преобразование строки в kebab-case формат (слова разделяются дефисами, все буквы в нижнем регистре).  \n- **Input/Output**:  \n  - Принимает: строку `text` (может содержать camelCase, пробелы, спецсимволы).  \n  - Возвращает: строку в формате kebab-case (например, `\"myComponent\"` → `\"my-component\"`).  \n- **Implementation details**:  \n  1. Разделяет camelCase с помощью `replace(/([a-z0-9])([A-Z])/g, '$1-$2')`.  \n  2. Приводит строку к нижнему регистру (`toLowerCase()`).  \n  3. Заменяет последовательности не-букв/цифр на дефисы (`replace(/[^a-z0-9]+/g, '-')`).  \n  4. Удаляет ведущие/конечные дефисы (`replace(/^-+|-+$/g, '')`).  \n- **Complexity/Risks**:  \n  - Временная сложность: O(n) (зависит от длины строки).  \n  - Риски:  \n    - Не поддерживает Unicode (например, кириллицу).  \n    - Может некорректно обрабатывать строки с числами (например, `\"a1B2\"` → `\"a1-b2\"`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-035",
+    "category": "string",
+    "code": "function snakeCase(text) {\n  return text\n    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '_')\n    .replace(/^_+|_+$/g, '');\n}",
+    "reference_description": "Function `snakeCase` converts text to lowercase underscore-separated format.",
+    "generated_description": "- Purpose: Преобразование строки в snake_case формат (нижний регистр с подчеркиваниями).\n- Input/Output: Принимает строку `text`; возвращает новую строку в формате snake_case.\n- Implementation details:  \n  1. Добавляет подчеркивание между строчными/цифровыми и заглавными буквами (`camelCase → camel_case`)  \n  2. Приводит всю строку к нижнему регистру  \n  3. Заменяет последовательности не-букв/цифр на подчеркивания  \n  4. Удаляет ведущие и trailing подчеркивания\n- Complexity/Risks: Время O(n) (3 прохода по строке), память O(n); возможна потеря информации при агрессивной замене символов.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-036",
+    "category": "string",
+    "code": "function startsWith(text, prefix) {\n  return text.slice(0, prefix.length) === prefix;\n}",
+    "reference_description": "Function `startsWith` checks whether a string begins with a given prefix.",
+    "generated_description": "- **Purpose:** Проверяет, начинается ли строка `text` с указанного префикса `prefix`.  \n- **Input/Output:** Принимает строки `text` и `prefix`; возвращает `true`, если `text` начинается с `prefix`, иначе `false`.  \n- **Implementation details:** Использует `slice()` для извлечения начальной части `text` (длиной `prefix.length`) и строгое сравнение (`===`) с `prefix`.  \n- **Complexity/Risks:** Время O(n) (где n — длина `prefix`), память O(1). Риски: некорректная работа с `null`/`undefined` или нестроковыми аргументами (выбросит исключение).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-037",
+    "category": "string",
+    "code": "function endsWith(text, suffix) {\n  return text.slice(-suffix.length) === suffix;\n}",
+    "reference_description": "Function `endsWith` checks whether a string ends with a given suffix.",
+    "generated_description": "### Описание функции `endsWith`  \n\n- **Purpose**: Проверяет, заканчивается ли строка `text` указанным суффиксом `suffix`.  \n- **Input/Output**:  \n  - **Вход**: `text` (строка), `suffix` (строка).  \n  - **Выход**: `true`/`false` (логическое значение).  \n- **Implementation details**:  \n  - Использует `text.slice(-suffix.length)` для извлечения последних символов строки `text` (длиной `suffix`).  \n  - Сравнивает полученную подстроку с `suffix` через строгое равенство (`===`).  \n- **Complexity/Risks**:  \n  - **Сложность**: O(1) по времени и памяти (операция среза и сравнения константны).  \n  - **Риски**:  \n    - Если `suffix` длиннее `text`, `slice` вернёт всю строку, но сравнение с `suffix` даст `false`.  \n    - Некорректная работа с Unicode-символами (например, суррогатные пары).  \n    - Неявное приведение типов: `slice` работает только со строками, но функция не проверяет входные аргументы.  \n\nПример:  \n```javascript\nendsWith(\"hello\", \"lo\"); // true  \nendsWith(\"world\", \"x\");  // false  \n```",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-038",
+    "category": "math",
+    "code": "function clamp(value, min, max) {\n  return Math.min(max, Math.max(min, value));\n}",
+    "reference_description": "Function `clamp` restricts numeric value to the closed interval `[min, max]`.",
+    "generated_description": "- Purpose: Ограничивает значение в заданном диапазоне [min, max].  \n- Input/Output: Принимает `value` (число), `min`, `max`; возвращает число:  \n  - Если `value < min` → `min`,  \n  - Если `value > max` → `max`,  \n  - Иначе → `value`.  \n- Implementation details: Использует вложенные вызовы `Math.max` (для нижней границы) и `Math.min` (для верхней границы).  \n- Complexity/Risks: Время O(1), память O(1). Риски:  \n  - При `min > max` вернет `min` (логическая ошибка),  \n  - Неявное приведение типов может дать NaN при нечисловых аргументах.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-039",
+    "category": "math",
+    "code": "function inRange(number, start, end) {\n  const min = Math.min(start, end);\n  const max = Math.max(start, end);\n  return number >= min && number < max;\n}",
+    "reference_description": "Function `inRange` checks whether a number lies in half-open range `[start, end)`.",
+    "generated_description": "- Purpose: Проверяет, находится ли число в заданном диапазоне (включая нижнюю границу, исключая верхнюю).  \n- Input/Output:  \n  - Принимает:  \n    - `number` — проверяемое число,  \n    - `start` и `end` — границы диапазона (могут быть в любом порядке).  \n  - Возвращает: `true`, если `number` ∈ [`min`, `max`), иначе `false`.  \n- Implementation details:  \n  - Сначала определяет `min` и `max` через `Math.min`/`Math.max`, чтобы учесть обратный порядок аргументов.  \n  - Использует простое сравнение (`>=` и `<`) для проверки диапазона.  \n- Complexity/Risks:  \n  - Время: O(1) (три сравнения и две математические операции).  \n  - Память: O(1).  \n  - Риски: Нет обработки `NaN`/`Infinity`; для нечисловых значений — неявное приведение типов.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-040",
+    "category": "math",
+    "code": "function random(min, max) {\n  return Math.floor(Math.random() * (max - min + 1)) + min;\n}",
+    "reference_description": "Function `random` returns a pseudo-random integer between min and max inclusive.",
+    "generated_description": "- Purpose: Генерирует случайное целое число в заданном диапазоне.  \n- Input/Output: Принимает `min` (нижняя граница) и `max` (верхняя граница); возвращает целое число ∈ [`min`, `max`].  \n- Implementation details: Использует `Math.random()` для базового значения, масштабирует его в диапазон `(max - min + 1)` и округляет вниз через `Math.floor()`.  \n- Complexity/Risks: Время O(1), память O(1); риски: некорректные границы (если `min > max` вернет `NaN`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-041",
+    "category": "functional",
+    "code": "function once(fn) {\n  let called = false;\n  let value;\n  return (...args) => {\n    if (!called) {\n      called = true;\n      value = fn(...args);\n    }\n    return value;\n  };\n}",
+    "reference_description": "Function `once` wraps another function so it executes only on first call and caches result.",
+    "generated_description": "- Purpose: Обеспечивает однократное выполнение переданной функции, возвращая кэшированный результат при последующих вызовах.  \n- Input/Output: Принимает функцию `fn`; возвращает новую функцию, которая при первом вызове выполняет `fn` и сохраняет результат, при последующих вызовах возвращает сохранённое значение.  \n- Implementation details: Использует замыкание для хранения состояния (`called`) и результата (`value`). При первом вызове устанавливает флаг `called` и сохраняет результат выполнения `fn`.  \n- Complexity/Risks: Время O(1) для повторных вызовов; риск устаревшего результата, если `fn` зависит от изменяемых внешних данных.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-042",
+    "category": "functional",
+    "code": "function memoize(fn) {\n  const cache = new Map();\n  return (arg) => {\n    if (cache.has(arg)) return cache.get(arg);\n    const value = fn(arg);\n    cache.set(arg, value);\n    return value;\n  };\n}",
+    "reference_description": "Function `memoize` caches function outputs by input key to avoid repeated computation.",
+    "generated_description": "- Purpose: Реализует мемоизацию (кеширование результатов) для функции с одним аргументом.  \n- Input/Output: Принимает функцию `fn`; возвращает новую функцию, которая кеширует результаты вызовов `fn(arg)`.  \n- Implementation details: Использует `Map` для хранения кеша. При вызове проверяет наличие аргумента в кеше, иначе вычисляет и сохраняет результат.  \n- Complexity/Risks:  \n  - Время: O(1) для кешированных вызовов, иначе зависит от `fn`.  \n  - Память: O(n), где n — количество уникальных аргументов.  \n  - Риски: Не подходит для функций с побочными эффектами или множественными аргументами.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-043",
+    "category": "functional",
+    "code": "function throttle(fn, wait) {\n  let last = 0;\n  return (...args) => {\n    const now = Date.now();\n    if (now - last >= wait) {\n      last = now;\n      fn(...args);\n    }\n  };\n}",
+    "reference_description": "Function `throttle` limits callback execution rate to at most once per wait interval.",
+    "generated_description": "- Purpose: Ограничивает частоту вызовов функции, позволяя ее выполнение не чаще чем раз в указанный интервал времени.  \n- Input/Output: Принимает функцию `fn` и интервал `wait` (в миллисекундах); возвращает новую функцию, которая вызывает `fn` не чаще чем раз в `wait` мс.  \n- Implementation details: Использует замыкание для хранения времени последнего вызова (`last`). При вызове проверяет, прошел ли интервал `wait` с момента `last`.  \n- Complexity/Risks: Время O(1) на вызов; возможны пропуски вызовов, если они происходят чаще `wait`. Не гарантирует выполнение последнего вызова.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-044",
+    "category": "functional",
+    "code": "function delay(fn, wait, ...args) {\n  return setTimeout(() => fn(...args), wait);\n}",
+    "reference_description": "Function `delay` schedules callback execution with arguments after specified timeout.",
+    "generated_description": "- Purpose: Откладывает выполнение функции на указанное время.\n- Input/Output: Принимает функцию `fn`, время задержки `wait` (в миллисекундах) и аргументы `...args`; возвращает идентификатор таймера (число).\n- Implementation details: Использует `setTimeout` для выполнения функции `fn` с переданными аргументами после задержки `wait`.\n- Complexity/Risks: Время O(1), память O(1); возможны утечки памяти, если таймер не очищен (`clearTimeout`), и потеря контекста (`this`) при вызове функции.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-045",
+    "category": "functional",
+    "code": "function compose(...fns) {\n  return (input) => fns.reduceRight((value, fn) => fn(value), input);\n}",
+    "reference_description": "Function `compose` creates right-to-left function composition pipeline.",
+    "generated_description": "- Purpose: Композирует несколько функций в одну, применяя их справа налево.  \n- Input/Output: Принимает список функций `...fns`, возвращает новую функцию, которая принимает `input` и последовательно применяет к нему функции из `fns` в обратном порядке.  \n- Implementation details: Использует `reduceRight` для последовательного вызова функций, начиная с последней. Каждая функция получает результат предыдущей.  \n- Complexity/Risks: Время O(n), где n — количество функций; память O(1). Риски: некорректное поведение при передаче не функций или если функции не ожидают входные данные предыдущих.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-046",
+    "category": "functional",
+    "code": "function pipe(...fns) {\n  return (input) => fns.reduce((value, fn) => fn(value), input);\n}",
+    "reference_description": "Function `pipe` creates left-to-right transformation pipeline over input value.",
+    "generated_description": "- Purpose: Последовательно применяет переданные функции к входному значению (композиция функций).  \n- Input/Output: Принимает функции `...fns` и начальное значение `input`; возвращает результат последовательного применения функций.  \n- Implementation details: Использует `reduce` для пошагового вызова функций слева направо, передавая результат предыдущей функции следующей.  \n- Complexity/Risks: Время O(n) (где n — количество функций), память O(1). Риски: отсутствие проверки типов функций, потенциальные ошибки при несовместимых типах данных между функциями.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-047",
+    "category": "async",
+    "code": "function createLimiter(limit) {\n  let active = 0;\n  const queue = [];\n  const next = () => {\n    if (active >= limit || queue.length === 0) return;\n    active++;\n    const { fn, resolve, reject } = queue.shift();\n    fn().then(resolve, reject).finally(() => {\n      active--;\n      next();\n    });\n  };\n  return (fn) => new Promise((resolve, reject) => {\n    queue.push({ fn, resolve, reject });\n    next();\n  });\n}",
+    "reference_description": "This concurrency limiter queues async tasks and ensures no more than `limit` run simultaneously.",
+    "generated_description": "- Purpose: Реализует механизм ограничения количества одновременно выполняемых асинхронных операций (concurrency limiter).  \n- Input/Output:  \n  - Принимает: `limit` (число) — максимальное количество параллельных операций.  \n  - Возвращает: функцию-обертку, которая принимает асинхронную функцию `fn` и возвращает `Promise` с её результатом.  \n- Implementation details:  \n  - Использует очередь (`queue`) для отложенных операций и счетчик (`active`) для текущих.  \n  - При вызове обертки функция `fn` помещается в очередь. Метод `next()` запускает операции, если есть свободные \"слоты\" (`active < limit`).  \n  - После завершения операции (успешно/с ошибкой) счетчик `active` уменьшается, и вызывается `next()` для обработки очереди.  \n- Complexity/Risks:  \n  - Время: O(1) на добавление в очередь, O(n) в худшем случае для обработки очереди (если операции завершаются синхронно).  \n  - Память: O(n) для хранения очереди.  \n  - Риски: Некорректная работа при рекурсивных вызовах обертки внутри `fn`. Нет обработки отмены операций.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-048",
+    "category": "async",
+    "code": "async function asyncMap(items, mapper) {\n  const out = [];\n  for (const item of items) {\n    out.push(await mapper(item));\n  }\n  return out;\n}",
+    "reference_description": "Function `asyncMap` maps array items through asynchronous mapper in sequential order.",
+    "generated_description": "### Описание функции `asyncMap`  \n\n- **Purpose**: Асинхронно применяет функцию-маппер к каждому элементу массива и возвращает новый массив с результатами.  \n- **Input/Output**:  \n  - **Вход**: `items` (итерируемый объект), `mapper` (асинхронная функция).  \n  - **Выход**: Promise, разрешающийся в массив результатов после применения `mapper` к каждому элементу.  \n- **Implementation details**:  \n  - Использует `for..of` для последовательного (не параллельного) выполнения `mapper` над элементами.  \n  - `await` внутри цикла гарантирует, что следующий вызов `mapper` начнётся только после завершения предыдущего.  \n- **Complexity/Risks**:  \n  - **Время**: O(n × T), где T — среднее время выполнения `mapper`.  \n  - **Память**: O(n) (хранение результатов).  \n  - **Риски**:  \n    - Последовательная обработка может быть медленной для независимых задач.  \n    - Отсутствие обработки ошибок — при ошибке в `mapper` весь процесс прервётся.  \n    - Неэффективность при работе с большими массивами из-за линейного роста времени.  \n\nПример улучшения: использование `Promise.all` для параллельного выполнения (если порядок не важен).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-049",
+    "category": "async",
+    "code": "async function retry(fn, retries = 3) {\n  let lastError;\n  for (let i = 0; i < retries; i++) {\n    try {\n      return await fn();\n    } catch (error) {\n      lastError = error;\n    }\n  }\n  throw lastError;\n}",
+    "reference_description": "Function `retry` repeatedly executes async operation up to configured attempts until success.",
+    "generated_description": "- Purpose: Повторно выполняет асинхронную функцию при возникновении ошибок.  \n- Input/Output: Принимает асинхронную функцию `fn` и число попыток `retries`; возвращает результат успешного выполнения `fn` или выбрасывает последнюю ошибку.  \n- Implementation details: Использует цикл с `try/catch`, ожидает выполнение `fn` через `await`, сохраняет последнюю ошибку для повторного выброса.  \n- Complexity/Risks: Время выполнения зависит от `fn` и числа попыток (O(retries)); риск бесконечного цикла отсутствует, но возможна утечка памяти при сохранении ошибок.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-050",
+    "category": "promise",
+    "code": "function withTimeout(promise, ms) {\n  const timeout = new Promise((_, reject) => {\n    setTimeout(() => reject(new Error('Timed out')), ms);\n  });\n  return Promise.race([promise, timeout]);\n}",
+    "reference_description": "Function `withTimeout` races a promise against timeout rejection to enforce maximum wait time.",
+    "generated_description": "### Technical Description  \n\n**Purpose:**  \nОбеспечивает выполнение переданного промиса с ограничением по времени. Если промис не завершается за указанный период, возвращается ошибка таймаута.  \n\n**Input/Output:**  \n- **Input:**  \n  - `promise`: Промис, выполнение которого нужно ограничить по времени.  \n  - `ms`: Время в миллисекундах, после которого срабатывает таймаут.  \n- **Output:**  \n  - Промис, который разрешается/отклоняется в зависимости от того, что произойдет раньше: выполнение исходного промиса или истечение таймаута.  \n\n**Implementation details:**  \n1. Создается промис `timeout`, который отклоняется с ошибкой `'Timed out'` через `ms` миллисекунд с помощью `setTimeout`.  \n2. Используется `Promise.race` для соревнования между исходным промисом и `timeout`.  \n\n**Complexity/Risks:**  \n- **Временная сложность:** O(1) для создания таймаута, но фактическое время зависит от выполнения `promise`.  \n- **Память:** O(1) (константные затраты).  \n- **Риски:**  \n  - Не освобождает таймер при досрочном завершении `promise` (утечка памяти в долгоживущих приложениях).  \n  - Ошибка таймаута маскирует возможные другие ошибки исходного промиса.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-051",
+    "category": "promise",
+    "code": "async function runAll(tasks) {\n  const results = [];\n  for (const task of tasks) {\n    results.push(await task());\n  }\n  return results;\n}",
+    "reference_description": "Function `runAll` executes an array of promise-returning tasks and collects ordered results.",
+    "generated_description": "- Purpose: Последовательно выполняет массив асинхронных задач и собирает их результаты.  \n- Input/Output: Принимает массив `tasks` (функций, возвращающих Promise); возвращает Promise, резолвящийся в массив результатов выполнения задач в исходном порядке.  \n- Implementation details: Использует `await` внутри цикла `for..of` для последовательного выполнения, гарантируя порядок операций. Результаты накапливаются в массиве `results`.  \n- Complexity/Risks: Время выполнения O(n) (n = количество задач), но операции выполняются строго последовательно. Риск: отсутствие обработки ошибок (при падении любой задачи остановит весь процесс).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-052",
+    "category": "validation",
+    "code": "function isURL(text) {\n  try {\n    const url = new URL(text);\n    return url.protocol === 'http:' || url.protocol === 'https:';\n  } catch {\n    return false;\n  }\n}",
+    "reference_description": "Function `isURL` validates whether input is a parsable HTTP/HTTPS URL string.",
+    "generated_description": "- Purpose: Проверяет, является ли строка валидным HTTP/HTTPS URL.  \n- Input/Output: Принимает строку `text`; возвращает `true`, если строка соответствует формату URL с протоколами `http:`/`https:`, иначе `false`.  \n- Implementation details: Использует конструктор `URL` для парсинга строки. Ловит исключения при невалидном формате. Проверяет протокол через `url.protocol`.  \n- Complexity/Risks: Время O(1) (парсинг URL); возможны ложные срабатывания для строк вида `\"http://\"` (без домена) или специфичных URI-схем.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-053",
+    "category": "validation",
+    "code": "function isNumeric(value) {\n  return /^-?\\d+(\\.\\d+)?$/.test(String(value));\n}",
+    "reference_description": "Function `isNumeric` checks integer and decimal numeric string format via regular expression.",
+    "generated_description": "- Purpose: Проверяет, является ли переданное значение строкой, представляющей число (включая целые и дробные числа с опциональным знаком минус).  \n- Input/Output: Принимает произвольное значение `value`; возвращает `true`, если `value` соответствует числовому формату, иначе `false`.  \n- Implementation details:  \n  - Преобразует `value` в строку с помощью `String(value)`.  \n  - Проверяет соответствие регулярному выражению `^-?\\d+(\\.\\d+)?$`, которое охватывает:  \n    - Опциональный знак минуса (`-?`).  \n    - Целую часть (`\\d+`).  \n    - Опциональную дробную часть (`(\\.\\d+)?`).  \n- Complexity/Risks:  \n  - Время: O(1) (зависит от длины строки, но для типичных случаев константно).  \n  - Память: O(1).  \n  - Риски:  \n    - Ложные срабатывания для строк с ведущими/замыкающими пробелами (например, `\" 123\"`).  \n    - Не распознаёт научную нотацию (например, `\"1e3\"`).  \n    - Для нестроковых типов (например, `null`, `undefined`) поведение зависит от результата `String(value)`.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-054",
+    "category": "validation",
+    "code": "function isUUIDv4(value) {\n  return /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);\n}",
+    "reference_description": "Function `isUUIDv4` validates canonical UUID version 4 format with variant constraints.",
+    "generated_description": "- **Purpose:** Проверяет, соответствует ли строка формату UUID версии 4.  \n- **Input/Output:**  \n  - Принимает строку `value`.  \n  - Возвращает `true`, если строка соответствует шаблону UUIDv4, иначе `false`.  \n- **Implementation details:**  \n  - Используется регулярное выражение для проверки структуры строки:  \n    - 8 hex-символов, 4 hex-символа, префикс версии `4`, 3 hex-символа с вариантом `[89ab]`, 12 hex-символов.  \n    - Флаг `i` делает проверку регистронезависимой.  \n- **Complexity/Risks:**  \n  - Время выполнения: O(1) (зависит только от длины строки, фиксированной для UUID).  \n  - Риски: Ложные срабатывания возможны для строк, формально соответствующих шаблону, но не являющихся валидными UUID (например, случайные строки).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-055",
+    "category": "date",
+    "code": "function addDays(date, amount) {\n  const out = new Date(date);\n  out.setDate(out.getDate() + amount);\n  return out;\n}",
+    "reference_description": "Function `addDays` returns a new date shifted by a given number of calendar days.",
+    "generated_description": "- Purpose: Добавляет указанное количество дней к переданной дате.  \n- Input/Output: Принимает объект `date` (тип `Date`) и число `amount`; возвращает новый объект `Date` с изменённой датой.  \n- Implementation details: Создаёт копию исходной даты (`new Date(date)`), модифицирует её через `setDate()`, добавляя `amount` дней.  \n- Complexity/Risks: Время O(1), память O(1). Риски: мутация исходного объекта исключена, но некорректный ввод (не-`Date`) вызовет исключение.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-056",
+    "category": "date",
+    "code": "function isAfter(date, dateToCompare) {\n  return new Date(date).getTime() > new Date(dateToCompare).getTime();\n}",
+    "reference_description": "Function `isAfter` compares timestamps to determine whether one date is strictly later.",
+    "generated_description": "- **Purpose**: Проверяет, является ли одна дата более поздней, чем другая.  \n- **Input/Output**: Принимает два аргумента (`date`, `dateToCompare`), которые могут быть строкой, числом или объектом `Date`; возвращает `true`, если `date` позже `dateToCompare`, иначе `false`.  \n- **Implementation details**: Преобразует оба аргумента в объекты `Date` и сравнивает их временные метки (`getTime()`).  \n- **Complexity/Risks**: Время O(1), память O(1). Риски: некорректный парсинг даты (например, неверный формат строки) может привести к `Invalid Date` и неожиданным результатам.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-057",
+    "category": "date",
+    "code": "function differenceInDays(a, b) {\n  const msPerDay = 24 * 60 * 60 * 1000;\n  return Math.floor((new Date(a) - new Date(b)) / msPerDay);\n}",
+    "reference_description": "Function `differenceInDays` computes whole-day difference between two dates via milliseconds.",
+    "generated_description": "- Purpose: Вычисляет разницу в днях между двумя датами.\n- Input/Output: Принимает два аргумента `a` и `b` (строки дат или объекты Date), возвращает целое число дней между ними (с округлением вниз).\n- Implementation details: Преобразует входные данные в объекты Date, вычисляет разницу в миллисекундах и делит на количество миллисекунд в сутках (86400000). Использует `Math.floor` для округления результата.\n- Complexity/Risks: Время O(1), память O(1). Риски: некорректный результат при невалидных входных данных (не строки/даты), возможны ошибки округления из-за особенностей времени (летнее время, часовые пояса).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-058",
+    "category": "collection",
+    "code": "function pluck(key, list) {\n  return list.map((item) => item?.[key]);\n}",
+    "reference_description": "Function `pluck` extracts a property value from each object in list.",
+    "generated_description": "- Purpose: Извлекает значения указанного свойства из каждого элемента массива объектов.\n- Input/Output: Принимает строку `key` (имя свойства) и массив `list`; возвращает новый массив значений свойства `key` для каждого элемента (или `undefined`, если свойства нет).\n- Implementation details: Использует метод `Array.prototype.map()` с опциональной цепочкой (`?.`) для безопасного доступа к свойствам.\n- Complexity/Risks: Время O(n), память O(n) (где n - длина массива); возвращает `undefined` для отсутствующих/некорректных свойств без ошибок.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-059",
+    "category": "collection",
+    "code": "function propEq(key, expected) {\n  return (obj) => obj?.[key] === expected;\n}",
+    "reference_description": "Function `propEq` returns predicate that compares object property against expected value.",
+    "generated_description": "### Technical Description  \n\n**Purpose:**  \nПроверяет, соответствует ли значение указанного свойства объекта ожидаемому значению.  \n\n**Input/Output:**  \n- Принимает:  \n  - `key` (строка) — имя свойства объекта,  \n  - `expected` (любое) — ожидаемое значение свойства.  \n- Возвращает:  \n  - `true`, если `obj[key] === expected`,  \n  - `false` в противном случае (включая случаи, когда `obj` равен `null`/`undefined`).  \n\n**Implementation details:**  \n- Использует опциональную цепочку (`?.`) для безопасного доступа к свойству,  \n- Сравнивает значение свойства с `expected` через строгое равенство (`===`).  \n\n**Complexity/Risks:**  \n- Время: O(1),  \n- Память: O(1),  \n- Риски:  \n  - Не учитывает наследование свойств (проверяет только собственные свойства),  \n  - Строгое сравнение может не работать для сложных объектов (например, `{} !== {}`).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-060",
+    "category": "collection",
+    "code": "function uniqBy(list, keyFn) {\n  const seen = new Set();\n  return list.filter((item) => {\n    const key = keyFn(item);\n    if (seen.has(key)) return false;\n    seen.add(key);\n    return true;\n  });\n}",
+    "reference_description": "Function `uniqBy` removes duplicates from list according to derived identity key.",
+    "generated_description": "- **Purpose**: Удаляет дубликаты из массива объектов на основе ключа, вычисляемого с помощью функции.  \n- **Input/Output**: Принимает массив `list` и функцию `keyFn`; возвращает новый массив без дубликатов по ключу.  \n- **Implementation details**: Использует `Set` для отслеживания уникальных ключей и `filter` для проверки элементов.  \n- **Complexity/Risks**: Время O(n) (из-за `filter` и `keyFn`), память O(n) (хранение ключей в `Set`). Риски: некорректная работа при неконсистентных ключах (например, из-за мутаций).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-061",
+    "category": "error-handling",
+    "code": "function tryCatch(fn) {\n  try {\n    return { ok: true, value: fn() };\n  } catch (error) {\n    return { ok: false, error };\n  }\n}",
+    "reference_description": "Function `tryCatch` wraps throwing logic and converts result into tagged success/error object.",
+    "generated_description": "- Purpose: Обеспечивает безопасное выполнение функции с обработкой возможных ошибок.  \n- Input/Output: Принимает функцию `fn`; возвращает объект с результатом (`{ok: true, value}` при успехе или `{ok: false, error}` при ошибке).  \n- Implementation details: Использует блок `try/catch` для перехвата исключений, возвращает структурированный результат без выбрасывания исключения.  \n- Complexity/Risks: Время и память зависят от переданной функции `fn`. Риски: подавление исключений может скрыть критические ошибки, если их не обрабатывать явно.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-062",
+    "category": "error-handling",
+    "code": "async function pTry(fn) {\n  return Promise.resolve().then(fn);\n}",
+    "reference_description": "Function `pTry` normalizes synchronous and asynchronous function execution into a promise flow.",
+    "generated_description": "- Purpose: Обеспечивает асинхронное выполнение функции через механизм промисов, откладывая выполнение в микрозадачу (microtask).  \n- Input/Output: Принимает функцию `fn`; возвращает промис с результатом выполнения `fn`.  \n- Implementation details: Использует `Promise.resolve()` для создания разрешенного промиса и `.then()` для отложенного вызова функции в следующем цикле событий.  \n- Complexity/Risks: Время O(1), память O(1); возможны неявные ошибки, если `fn` синхронно выбрасывает исключение (превращается в отклоненный промис).",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-063",
+    "category": "utility",
+    "code": "function identity(value) {\n  return value;\n}",
+    "reference_description": "Function `identity` returns input unchanged and is commonly used in functional utility pipelines.",
+    "generated_description": "- Purpose: Возвращает переданное значение без изменений (функция-тождество).  \n- Input/Output: Принимает любое значение `value`; возвращает его же без модификации.  \n- Implementation details: Прямой возврат аргумента, отсутствие побочных эффектов.  \n- Complexity/Risks: Время O(1), память O(1); отсутствуют риски, кроме потенциального отсутствия полезной нагрузки в контексте применения.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-064",
+    "category": "utility",
+    "code": "async function safeJson(response) {\n  const text = await response.text();\n  return text ? JSON.parse(text) : null;\n}",
+    "reference_description": "Function `safeJson` parses response body only when non-empty, otherwise returns null to avoid parse errors.",
+    "generated_description": "- **Purpose:** Асинхронно извлекает и парсит JSON из HTTP-ответа, возвращая `null` при пустом теле.  \n- **Input/Output:** Принимает объект `Response` (например, из Fetch API); возвращает `Promise<object | null>` (распарсенный JSON или `null`).  \n- **Implementation details:**  \n  - Читает тело ответа как текст (`response.text()`).  \n  - Парсит текст в JSON только при непустом содержимом (`JSON.parse`).  \n- **Complexity/Risks:**  \n  - Время: O(n) (зависит от размера тела ответа).  \n  - Риски: `JSON.parse` выбрасывает исключение при некорректном JSON; требует обработки ошибок вызовом.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  },
+  {
+    "id": "js-puppeteer-01",
+    "category": "demo",
+    "code": "const puppeteer = require('puppeteer'); (async () => { const browser = await puppeteer.launch({ headless: false, channel: 'chrome' }); const page = await browser.newPage(); await page.goto('https://google.com', { waitUntil: 'networkidle2' }); await page.type('input[name=\"q\"]', 'тестовое сообщение', { delay: 100 }); await page.keyboard.press('Enter'); await new Promise(resolve => setTimeout(resolve, 5000)); await browser.close(); })();",
+    "reference_description": "Purpose: Автоматизированный тестовый сценарий для взаимодействия с поисковой системой Google через браузер с использованием библиотеки Puppeteer. Input/Output: Входные данные отсутствуют. Выходные данные: выполнение действий в браузере (ввод текста, поиск), без явного возврата значений. Implementation details: Код использует puppeteer для управления браузером Chrome в видимом режиме (headless: false). Ожидает загрузки страницы с флагом networkidle2, имитирует ввод текста с задержкой в 100мс. Применяет принудительное ожидание setTimeout для демонстрации результата. Complexity/Risks: Время выполнения зависит от скорости сети. Риски: хрупкость селекторов input[name=\"q\"], которые могут измениться со стороны Google.",
+    "generated_description": "- Purpose: Автоматизация взаимодействия с веб-страницей (Google) через браузер, включая ввод текста и отправку формы.  \n- Input/Output:  \n  - Вход: Нет явных входных параметров (хардкод URL и текст для поиска).  \n  - Выход: Открытие браузера, выполнение действий, закрытие браузера (без возвращаемого значения).  \n- Implementation details:  \n  - Использует библиотеку `puppeteer` для управления браузером Chrome (`headless: false` для визуального отладки).  \n  - Последовательные действия: открытие страницы Google, ввод текста с задержкой (`delay: 100`), имитация нажатия Enter, пауза 5 секунд (`setTimeout`).  \n  - Ожидание загрузки страницы (`waitUntil: 'networkidle2'`).  \n- Complexity/Risks:  \n  - Зависит от скорости сети и стабильности целевого сайта.  \n  - Риски:  \n    - Хрупкость (может сломаться при изменении структуры страницы, например, селектора `input[name=\"q\"]`).  \n    - Видимое окно браузера (`headless: false`) не подходит для CI-сред.  \n    - Фиксированные таймауты (`setTimeout`) могут быть неоптимальны.  \n  - Потребление памяти: Зависит от браузера, обычно выше, чем у чистого Node.js.",
+    "model": "deepseek/deepseek-chat-v3-0324"
+  }
+]

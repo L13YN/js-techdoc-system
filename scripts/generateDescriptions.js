@@ -1,35 +1,64 @@
+// Подключаем встроенный модуль Node.js 'path' для кроссплатформенной сборки путей к файлам отчетов
 const path = require("path");
+
+// Импортируем пути к датасету, шаблонам промптов и папке результатов из конфигурационного файла config.js
 const { DATASET_PATH, PROMPTS_PATH, RESULTS_DIR } = require("../src/config");
+
+// Импортируем утилиты для чтения обычного JSON, чтения построчного JSONL, записи файлов и генерации временных меток
 const { readJson, readJsonl, writeJson, nowStamp } = require("../src/utils");
+
+// Импортируем функцию генерации описаний, связывающую Prompt Engineering и запросы к API нейросети
 const { generateDescription } = require("../src/descriptionGenerator");
 
+/**
+ * Главная асинхронная функция пакетного конвейера генерации технических описаний.
+ * Последовательно считывает весь тестовый датасет и отправляет каждый пример на обработку в ИИ.
+ */
 async function main() {
+  // Асинхронно считываем и парсим файл датасета в формате JSON Lines (.jsonl) в массив объектов
   const dataset = await readJsonl(DATASET_PATH);
+  
+  // Асинхронно считываем JSON-файл, содержащий системные и базовые шаблоны промптов
   const templates = await readJson(PROMPTS_PATH);
 
+  // Инициализируем пустой массив, в который будем аккумулировать результаты генерации
   const generated = [];
+  
+  // Запускаем последовательный цикл 'for...of' для итерации по каждому элементу (тест-кейсу) датасета
   for (const item of dataset) {
+    // Вызываем ядро генератора описаний, передавая загруженные шаблоны и исходный JS-код текущего элемента
     const { content, model } = await generateDescription({
       templates,
       code: item.code
     });
+    
+    // Формируем результирующий объект, объединяя исходные метаданные (id, категория, код, эталон) 
+    // с полученным от ИИ описанием и техническим именем использованной модели
     generated.push({
-      id: item.id,
-      category: item.category,
-      code: item.code,
-      reference_description: item.reference_description,
-      generated_description: content,
-      model
+      id: item.id,                                 // Уникальный ID тест-кейса (например, js-001)
+      category: item.category,                     // Категория сложности/типа кода (loops, async и т.д.)
+      code: item.code,                             // Исходный текст JavaScript-кода
+      reference_description: item.reference_description, // «Золотое» (идеальное) эталонное описание из датасета
+      generated_description: content,              // Текст технической документации, сгенерированный ИИ
+      model                                        // Имя модели, выполнившей генерацию (или mock)
     });
+    
+    // Выводим логирующее сообщение в консоль терминала, чтобы пользователь видел прогресс выполнения пайплайна
     console.log(`Generated: ${item.id}`);
   }
 
+  // Динамически собираем имя и абсолютный путь для сохранения итогового пакетного отчета в папку results/
   const filePath = path.join(RESULTS_DIR, `generated_${nowStamp()}.json`);
+  
+  // Асинхронно записываем весь накопленный массив результатов в JSON-файл с форматированием в 2 пробела
   await writeJson(filePath, generated);
+  
+  // Выводим финальное уведомление об успешном сохранении результатов на жесткий диск
   console.log(`Saved generated descriptions to: ${filePath}`);
 }
 
+// Запускаем главный конвейер автоматизации и подписываемся на перехват любых критических исключений
 main().catch((error) => {
-  console.error(error);
-  process.exit(1);
+  console.error(error); // Выводим стек и текст ошибки в консоль в случае сбоя сети или парсинга
+  process.exit(1);      // Завершаем работу Node.js процесса со статусом ошибки 1
 });

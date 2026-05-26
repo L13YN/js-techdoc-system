@@ -1,51 +1,91 @@
+// Подключаем асинхронный модуль Node.js 'fs/promises' для сканирования папок и чтения файлов отчетов
 const fs = require("fs/promises");
+// Подключаем модуль 'path' для безопасной кроссплатформенной сборки путей к файлам
 const path = require("path");
+
+// Импортируем путь к папке результатов из конфигурационного файла config.js
 const { RESULTS_DIR } = require("../src/config");
+
+// Импортируем аналитические функции: оценку одиночного примера и агрегацию средних результатов по всему датасету
 const { evaluateSample, aggregateResults } = require("../src/experimentRunner");
+
+// Импортируем утилиты для записи готового JSON-файла на диск и генерации временных меток для имен файлов
 const { writeJson, nowStamp } = require("../src/utils");
 
+/**
+ * Вспомогательная асинхронная функция для автоматического поиска самого последнего созданного файла генерации.
+ * Сканирует директорию результатов и выбирает актуальный файл вида generated_*.json.
+ * @returns {Promise<string>} Абсолютный путь к самому свежему файлу генерации
+ */
 async function getLatestGeneratedFile() {
+  // Считываем список имен всех файлов, находящихся в папке результатов (results/)
   const files = await fs.readdir(RESULTS_DIR);
+  
+  // Фильтруем массив имен файлов с помощью регулярного выражения, оставляя только те, которые начинаются на 'generated_' и имеют расширение '.json'
+  // Метод .sort() выстраивает их по алфавиту и дате (так как в имени используется ISO таймстамп YYYY-MM-DD...), помещая самый свежий файл в конец массива
   const generatedFiles = files.filter((name) => /^generated_.*\.json$/.test(name)).sort();
+  
+  // Если после фильтрации массив оказался пуст, значит пользователь забыл запустить предварительный этап генерации описаний
   if (!generatedFiles.length) {
-    throw new Error("No generated_*.json file found. Run scripts/generateDescriptions.js first.");
+    throw new Error("Файл результатов generated_*.json не найден. Сначала запустите скрипт scripts/generateDescriptions.js");
   }
+  
+  // Возвращаем полный абсолютный путь к последнему (самому новому) элементу отсортированного массива
   return path.join(RESULTS_DIR, generatedFiles[generatedFiles.length - 1]);
 }
 
+/**
+ * Главная управляющая функция проведения вычислительного эксперимента.
+ */
 async function main() {
+  // Находим путь к самому свежему файлу с результатами генерации описаний от ИИ
   const generatedFile = await getLatestGeneratedFile();
+  
+  // Читаем контент найденного файла в виде текстовой строки UTF-8
   const raw = await fs.readFile(generatedFile, "utf8");
+  // Парсим текстовые данные из формата JSON в массив JavaScript-объектов
   const generated = JSON.parse(raw);
 
+  // С помощью метода .map() трансформируем массив генераций в массив результатов вычисления метрик
   const samples = generated.map((item) => {
+    // Вызываем вычислительное ядро для расчета коэффициента Жаккара, структуры и корректности одиночного примера
     const metrics = evaluateSample({
-      reference: item.reference_description,
-      generated: item.generated_description
+      reference: item.reference_description, // Передаем идеальный текст-эталон из датасета
+      generated: item.generated_description  // Передаем фактический ответ, сгенерированный ИИ
     });
+    
+    // Возвращаем компактный объект с метаданными и рассчитанными баллами для текущего тест-кейса
     return {
-      id: item.id,
-      category: item.category,
-      metrics
+      id: item.id,             // Идентификатор примера (например, js-002)
+      category: item.category, // Категория сложности кода (например, async, oop)
+      metrics                  // Объект с рассчитанными оценками (semantic_score, structure_score и т.д.)
     };
   });
 
+  // Передаем массив индивидуальных оценок в агрегатор для подсчета средних арифметических баллов по всему эксперименту
   const summary = aggregateResults(samples);
+  
+  // Формируем структуру итогового научного отчета
   const report = {
-    source_file: generatedFile,
-    summary,
-    samples
+    source_file: generatedFile, // Путь к исходному файлу, на основе которого проводился расчет
+    summary,                    // Сводная статистика (средние баллы по всем метрикам)
+    samples                     // Детализированные результаты по каждому конкретному примеру кода
   };
 
+  // Собираем уникальный путь для сохранения отчета об эксперименте в папку results/
   const reportPath = path.join(RESULTS_DIR, `experiment_report_${nowStamp()}.json`);
+  // Записываем сформированный объект отчета на жесткий диск в красивом читаемом JSON-формате
   await writeJson(reportPath, report);
 
-  console.log("Experiment complete.");
+  // Выводим информационные логи о завершении работы в консоль
+  console.log("Эксперимент успешно завершен.");
+  // Печатаем сводную таблицу средних результатов прямо в терминал в виде структурированного текста
   console.log(JSON.stringify(summary, null, 2));
-  console.log(`Saved report to: ${reportPath}`);
+  console.log(`Итоговый отчет сохранен в: ${reportPath}`);
 }
 
+// Запускаем расчет экспериментального отчета и подписываемся на отслеживание критических сбоев
 main().catch((error) => {
-  console.error(error);
-  process.exit(1);
+  console.error(error); // Выводим стек ошибки в терминал при сбое чтения или вычислений
+  process.exit(1);      // Аварийно останавливаем процесс Node.js с кодом ошибки 1
 });

@@ -1,0 +1,152 @@
+{
+  "source_file": "C:\\Users\\zhiga\\Desktop\\js-techdoc-system\\results\\generated_2026-05-12T08-18-44-482Z.json",
+  "summary": {
+    "sample_count": 14,
+    "average_semantic_score": 0.0375,
+    "average_structure_score": 0.5,
+    "average_correctness_score": 0.85,
+    "average_total_score": 0.3388
+  },
+  "samples": [
+    {
+      "id": "js-001",
+      "category": "utility",
+      "metrics": {
+        "semantic_score": 0.0408,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1904
+      }
+    },
+    {
+      "id": "js-002",
+      "category": "array",
+      "metrics": {
+        "semantic_score": 0.0309,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1855
+      }
+    },
+    {
+      "id": "js-003",
+      "category": "validation",
+      "metrics": {
+        "semantic_score": 0.0426,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4913
+      }
+    },
+    {
+      "id": "js-004",
+      "category": "async",
+      "metrics": {
+        "semantic_score": 0.027,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4835
+      }
+    },
+    {
+      "id": "js-005",
+      "category": "object",
+      "metrics": {
+        "semantic_score": 0.0377,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4889
+      }
+    },
+    {
+      "id": "js-006",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.0206,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1803
+      }
+    },
+    {
+      "id": "js-007",
+      "category": "algorithm",
+      "metrics": {
+        "semantic_score": 0.0595,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1998
+      }
+    },
+    {
+      "id": "js-008",
+      "category": "error-handling",
+      "metrics": {
+        "semantic_score": 0.0571,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4986
+      }
+    },
+    {
+      "id": "js-009",
+      "category": "oop",
+      "metrics": {
+        "semantic_score": 0.0256,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1828
+      }
+    },
+    {
+      "id": "js-010",
+      "category": "functional",
+      "metrics": {
+        "semantic_score": 0.0089,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.1745
+      }
+    },
+    {
+      "id": "js-011",
+      "category": "string",
+      "metrics": {
+        "semantic_score": 0.028,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.484
+      }
+    },
+    {
+      "id": "js-012",
+      "category": "data-structure",
+      "metrics": {
+        "semantic_score": 0.0833,
+        "structure_score": 0,
+        "correctness_score": 0.85,
+        "total_score": 0.2117
+      }
+    },
+    {
+      "id": "js-013",
+      "category": "async",
+      "metrics": {
+        "semantic_score": 0.0068,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4734
+      }
+    },
+    {
+      "id": "js-014",
+      "category": "validation",
+      "metrics": {
+        "semantic_score": 0.0562,
+        "structure_score": 1,
+        "correctness_score": 0.85,
+        "total_score": 0.4981
+      }
+    }
+  ]
+}
